@@ -325,6 +325,91 @@
         r.cta = 'Send photos for a quote ';
         return r;
       }
+    },
+
+    // Chimney breast removed without Building Regs sign-off guide. Feeds the
+    // chimney page (the Regularisation ad group's landing page).
+    chimney_nocert: {
+      service: 'Removed chimney breast - regularisation',
+      secondary: { href: 'chimney-breast-removal-structural-engineer-london', label: 'Chimney breast removal' },
+      questions: [
+        {
+          key: 'side',
+          label: 'Where are you in this?',
+          summary: 'Situation',
+          options: [
+            { value: 'buying',  label: 'We are buying the house' },
+            { value: 'selling', label: 'We are selling the house' },
+            { value: 'staying', label: 'We own it and are staying put' }
+          ]
+        },
+        {
+          key: 'above',
+          label: 'What is left above where the breast was?',
+          summary: 'Above it',
+          options: [
+            { value: 'remains', label: 'A breast upstairs or a stack in the loft' },
+            { value: 'all',     label: 'Nothing. It has gone right up through the roof' },
+            { value: 'unsure',  label: 'Not sure' }
+          ]
+        },
+        {
+          key: 'when',
+          label: 'Roughly when was it removed?',
+          summary: 'When',
+          options: [
+            { value: 'recent', label: 'In the last 10 years' },
+            { value: 'older',  label: 'More than 10 years ago' },
+            { value: 'pre85',  label: 'Before 1985' },
+            { value: 'unsure', label: 'Nobody knows' }
+          ]
+        }
+      ],
+      result: function (a) {
+        var r = { body: [], honest: false };
+
+        if (a.above === 'all') {
+          r.type = 'nocert_all_gone';
+          r.honest = true;
+          r.verdict = 'Mostly a paperwork question';
+          r.title = 'With the whole chimney gone, there is little left to hold up.';
+          r.body.push('The structural worry is usually the breast or stack left above. If none remains, what is left is the paperwork and making good the roof and floors.');
+          r.body.push(a.side === 'staying'
+            ? 'There is no deadline while you stay. It is worth sorting before you sell, either by regularising or with an indemnity policy at the time.'
+            : 'Talk to your solicitor about regularisation or an indemnity policy before anyone contacts the council. If the survey mentions cracking near where the chimney was, send us the wording and a photo.');
+          r.read = { href: 'evidence-of-movement-on-a-survey', label: 'What "evidence of movement" on a survey means' };
+          return r;
+        }
+
+        if (a.above === 'unsure') {
+          r.type = 'nocert_unsure';
+          r.verdict = 'Start with photos';
+          r.title = 'The first question is what is left above, not the paperwork.';
+          r.body.push('A photo of the room above the old breast and one from the loft usually settles it. If a breast or stack is still there, something has to be carrying it and that is what a buyer, lender or the council will ask about.');
+        } else {
+          r.type = 'nocert_remains';
+          r.verdict = 'You will probably need an engineer';
+          r.title = 'Something is carrying the masonry above. The question is what.';
+          r.body.push('A chartered engineer needs to see the support, which often means a small opening in the ceiling or floor. You then have a written view of whether it is adequate and, if not, what is needed.');
+        }
+
+        if (a.when === 'pre85') {
+          r.body.push('Work before 11 November 1985 cannot be regularised, so an engineer’s report is usually what a buyer or lender asks for, sometimes with an indemnity policy.');
+        } else {
+          r.body.push('For work since 11 November 1985 the council can issue a regularisation certificate. It will normally want calculations for the support, so the engineer’s assessment comes first either way.');
+        }
+
+        if (a.side === 'selling') {
+          r.body.push('Start before a buyer finds it. Agree the route with your solicitor first, because contacting the council usually rules out an indemnity policy.');
+        } else if (a.side === 'buying') {
+          r.body.push('A policy protects you against the council, not against the structure. Find out what holds it up before you exchange.');
+        } else {
+          r.body.push('There is no deadline while you stay but it will come up when you sell. A breast or stack resting on something undesigned is worth knowing about now.');
+        }
+
+        r.cta = 'Send photos for a quote ';
+        return r;
+      }
     }
   };
 
