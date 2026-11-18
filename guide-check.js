@@ -394,15 +394,15 @@
         }
 
         if (a.when === 'pre85') {
-          r.body.push('Work before 11 November 1985 cannot be regularised, so an engineer’s report is usually what a buyer or lender asks for, sometimes with an indemnity policy.');
+          r.body.push('Work before 11 November 1985 cannot be regularised. Buyers and lenders then look at other evidence, such as an engineer’s report or an indemnity policy. What they accept varies.');
         } else {
           r.body.push('For work since 11 November 1985 the council can issue a regularisation certificate. It will normally want calculations for the support, so the engineer’s assessment comes first either way.');
         }
 
         if (a.side === 'selling') {
-          r.body.push('Start before a buyer finds it. Agree the route with your solicitor first, because contacting the council usually rules out an indemnity policy.');
+          r.body.push('Start before a buyer finds it. Agree the route with your solicitor first, because contacting the council can make an indemnity policy unavailable.');
         } else if (a.side === 'buying') {
-          r.body.push('A policy protects you against the council, not against the structure. Find out what holds it up before you exchange.');
+          r.body.push('A policy covers the financial side of council action, not the structure. Find out what holds it up before you exchange.');
         } else {
           r.body.push('There is no deadline while you stay but it will come up when you sell. A breast or stack resting on something undesigned is worth knowing about now.');
         }
