@@ -300,7 +300,12 @@
     });
 
     // Open WhatsApp synchronously in the same call stack as the click.
-    var opened = window.open(prefillUrl, '_blank', 'noopener');
+    // No 'noopener' feature here: with it, browsers return null even when the
+    // tab opened, so the check below read every open as "popup blocked", sent
+    // this tab to WhatsApp too and skipped /thank-you. Cut the opener link by
+    // hand instead so wa.me still can't reach back into this page.
+    var opened = window.open(prefillUrl, '_blank');
+    if (opened) { try { opened.opener = null; } catch (_) {} }
 
     // Single conversion signal for GTM / Google Ads. Fired here rather than on
     // the button click because by this point the enquiry has been posted to the
