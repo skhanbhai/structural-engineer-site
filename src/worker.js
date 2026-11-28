@@ -49,6 +49,7 @@ const CLEAN_URL_PAGES = new Set([
   'evidence-of-movement-on-a-survey',
   'how-to-tell-if-a-wall-is-load-bearing',
   'chimney-breast-removal-party-wall',
+  'chimney-breast-removed-without-building-regs',
   'guides'
 ]);
 
