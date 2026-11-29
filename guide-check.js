@@ -1,7 +1,7 @@
 /* ============================================================
    Panoptic - in-guide quick check
-   A three-question triage that sits in the middle of a guide,
-   at the point where the reader is deciding "is this me?".
+   A short triage inside a guide. It sits just below the intro on
+   the plaster and subsidence guides and mid-page on the others.
 
    Why it exists: guides answer "is this normal?" and the answer
    is usually yes, so readers leave reassured. This catches the
@@ -70,63 +70,158 @@
     }
   }
 
+  var WIDTH = {
+    key: 'width',
+    label: 'How wide is the crack?',
+    summary: 'Width',
+    options: [
+      { value: 'hairline', label: 'Hairline, thinner than a 5p coin' },
+      { value: 'wider',    label: 'Wider, you could fit a coin in' },
+      { value: 'growing',  label: 'Getting bigger or doors are sticking' }
+    ]
+  };
+
+  var SHAPE = {
+    key: 'shape',
+    label: 'Where is it and which way does it run?',
+    summary: 'Pattern',
+    options: [
+      { value: 'joint',    label: 'Along a joint, a corner or the ceiling line' },
+      { value: 'diagonal', label: 'Diagonal from the corner of a door or window' },
+      { value: 'outside',  label: 'Stepped or straight through outside brickwork' },
+      { value: 'unsure',   label: 'Not sure' }
+    ]
+  };
+
+  // What the crack itself suggests, before the reader's reason is added.
+  function crackVerdict(a) {
+    var r = { body: [], honest: false };
+    var cosmetic = a.width === 'hairline' && a.shape === 'joint';
+
+    if (cosmetic) {
+      r.type = 'crack_cosmetic';
+      r.honest = true;
+      r.remind = true;
+      r.verdict = 'Very likely cosmetic';
+      r.title = 'That is the classic drying and shrinkage pattern.';
+      r.body.push('Hairline cracks along joints, corners and the ceiling line are what plaster and timber do as they dry out. They are a decorating job, not a building problem.');
+      r.body.push('Mark each end in pencil, date it and look again in three months. If it has gone past the marks or come back after filling, send us a photo.');
+    } else {
+      r.type = a.width === 'growing' ? 'crack_active' : 'crack_look';
+      r.verdict = 'Worth a photo';
+      if (a.width === 'growing') {
+        r.title = 'A crack that is growing is the one to look at.';
+        r.body.push('Cracks that are getting bigger or doors and windows starting to stick are the signs we take most seriously. They do not automatically mean subsidence but they do mean something is still moving.');
+      } else if (a.shape === 'diagonal' || a.shape === 'outside') {
+        r.title = 'That pattern usually means the wall moved, not just the plaster.';
+        r.body.push('Diagonal cracks from the corner of an opening and cracks through outside brickwork tend to follow movement in the masonry behind. Most have a straightforward cause such as a lintel or old settlement. A photo is usually enough to tell which.');
+      } else if (a.width === 'wider') {
+        r.title = 'A crack you can fit a coin in is worth understanding.';
+        r.body.push('Most wider cracks still have a simple cause. A wide shot of the wall and a close-up with a coin for scale usually tells us whether it needs a visit.');
+      } else {
+        r.title = 'Hard to call without seeing it.';
+        r.body.push('A hairline crack is usually cosmetic but where it sits and which way it runs matter more than its width. A wide shot and a close-up will settle it.');
+      }
+      r.body.push('Send photos and a chartered engineer will give you a free first view. Most of what we are sent does not need a site visit.');
+    }
+    return r;
+  }
+
   var TOPICS = {
+    // New plaster guide. Asks why the room was plastered, because the work
+    // behind the plaster is what needs an engineer far more often than the crack.
+    plaster: {
+      service: 'Crack inspection / suspected movement',
+      secondary: { href: 'crack-inspection-london', label: 'How a crack inspection works' },
+      questions: [
+        WIDTH,
+        SHAPE,
+        {
+          key: 'why',
+          label: 'Why was the room plastered?',
+          summary: 'Plastered because',
+          options: [
+            { value: 'redecorated', label: 'Just redecorating or a repair' },
+            { value: 'wall',        label: 'A wall was taken out' },
+            { value: 'chimney',     label: 'A chimney breast was taken out' },
+            { value: 'extension',   label: 'A new extension or loft conversion' },
+            { value: 'sale',        label: 'We are buying or selling the house' }
+          ]
+        },
+        {
+          key: 'papers',
+          label: 'Do you have the calculations and completion certificate?',
+          summary: 'Paperwork',
+          when: function (a) { return a.why === 'wall' || a.why === 'chimney'; },
+          options: [
+            { value: 'both',    label: 'Yes, both' },
+            { value: 'missing', label: 'One or both are missing' },
+            { value: 'unsure',  label: 'Not sure' },
+            { value: 'ongoing', label: 'The work is not finished yet' }
+          ]
+        }
+      ],
+      result: function (a) {
+        var r = crackVerdict(a);
+        var cosmetic = r.honest;
+
+        if (a.why === 'wall' || a.why === 'chimney') {
+          var chimney = a.why === 'chimney';
+          var page = chimney
+            ? { href: 'chimney-breast-removal-structural-engineer-london', label: 'Chimney breast removal' }
+            : { href: 'rsj-steel-beam-calculations-london', label: 'RSJ and beam calculations' };
+          r.secondary = page;
+          if (a.papers === 'both') {
+            r.body.push('With the calculations and the certificate in hand, the paperwork side is covered. Keep both for when you sell.');
+            r.secondary = this.secondary;
+          } else {
+            if (cosmetic) {
+              r.honest = false;
+              r.type = 'plaster_cosmetic_papers';
+              r.verdict = 'Crack likely cosmetic. Check the paperwork';
+              r.title = 'The plaster looks normal. The paperwork is the thing to sort.';
+              r.body = [r.body[0]];
+            }
+            if (a.papers === 'ongoing') {
+              r.body.push('Ask your builder for the engineer’s calculations now and make sure Building Control has signed the support off before it is covered up.');
+            } else {
+              r.body.push(chimney
+                ? 'The completion certificate is meant to show that what is left above is properly supported. If it is missing, it tends to come up when you sell.'
+                : 'If the wall was load-bearing, Building Control will normally have wanted calculations for the beam. If they are missing, it tends to come up when you sell.');
+              if (chimney) {
+                r.secondary = { href: 'chimney-breast-removed-without-building-regs', label: 'No certificate? What to do' };
+                r.read = page;
+              }
+            }
+            r.cta = cosmetic ? 'Ask about the paperwork ' : 'Send photos for a free first view ';
+          }
+        } else if (a.why === 'extension') {
+          r.read = { href: 'extension-structural-engineer-london', label: 'What an extension needs from an engineer' };
+          r.body.push('New work beds down over its first couple of years, so fine cracks in that time are common. Cracks that widen or reopen after filling are the ones to send us.');
+        } else if (a.why === 'sale') {
+          reasonParagraphs({ reason: 'sale' }, r);
+          if (cosmetic) {
+            r.honest = false;
+            r.verdict = 'Probably cosmetic. You may still need it in writing';
+            r.type = 'crack_cosmetic_sale';
+          }
+          r.cta = 'Ask about a written report ';
+        }
+        return r;
+      }
+    },
+
     crack: {
       service: 'Crack inspection / suspected movement',
       secondary: { href: 'crack-inspection-london', label: 'How a crack inspection works' },
       questions: [
-        {
-          key: 'width',
-          label: 'How wide is the crack?',
-          summary: 'Width',
-          options: [
-            { value: 'hairline', label: 'Hairline, thinner than a 5p coin' },
-            { value: 'wider',    label: 'Wider, you could fit a coin in' },
-            { value: 'growing',  label: 'Getting bigger or doors are sticking' }
-          ]
-        },
-        {
-          key: 'shape',
-          label: 'Where is it and which way does it run?',
-          summary: 'Pattern',
-          options: [
-            { value: 'joint',    label: 'Along a joint, a corner or the ceiling line' },
-            { value: 'diagonal', label: 'Diagonal from the corner of a door or window' },
-            { value: 'outside',  label: 'Stepped or straight through outside brickwork' },
-            { value: 'unsure',   label: 'Not sure' }
-          ]
-        },
+        WIDTH,
+        SHAPE,
         REASON
       ],
       result: function (a) {
-        var r = { body: [], honest: false };
-        var cosmetic = a.width === 'hairline' && a.shape === 'joint';
-
-        if (cosmetic) {
-          r.type = 'crack_cosmetic';
-          r.honest = true;
-          r.verdict = 'Very likely cosmetic';
-          r.title = 'That is the classic drying and shrinkage pattern.';
-          r.body.push('Hairline cracks along joints, corners and the ceiling line are what plaster and timber do as they dry out. They are a decorating job, not a building problem.');
-          r.body.push('Mark each end in pencil, date it and look again in three months. If it has gone past the marks or come back after filling, send us a photo.');
-        } else {
-          r.type = a.width === 'growing' ? 'crack_active' : 'crack_look';
-          r.verdict = 'Worth a photo';
-          if (a.width === 'growing') {
-            r.title = 'A crack that is growing is the one to look at.';
-            r.body.push('Cracks that are getting bigger or doors and windows starting to stick are the signs we take most seriously. They do not automatically mean subsidence but they do mean something is still moving.');
-          } else if (a.shape === 'diagonal' || a.shape === 'outside') {
-            r.title = 'That pattern usually means the wall moved, not just the plaster.';
-            r.body.push('Diagonal cracks from the corner of an opening and cracks through outside brickwork tend to follow movement in the masonry behind. Most have a straightforward cause such as a lintel or old settlement. A photo is usually enough to tell which.');
-          } else if (a.width === 'wider') {
-            r.title = 'A crack you can fit a coin in is worth understanding.';
-            r.body.push('Most wider cracks still have a simple cause. A wide shot of the wall and a close-up with a coin for scale usually tells us whether it needs a visit.');
-          } else {
-            r.title = 'Hard to call without seeing it.';
-            r.body.push('A hairline crack is usually cosmetic but where it sits and which way it runs matter more than its width. A wide shot and a close-up will settle it.');
-          }
-          r.body.push('Send photos and a chartered engineer will give you a free first view. Most of what we are sent does not need a site visit.');
-        }
+        var r = crackVerdict(a);
+        var cosmetic = r.honest;
 
         reasonParagraphs(a, r);
         if (cosmetic && (a.reason === 'sale' || a.reason === 'insurance')) {
@@ -536,7 +631,7 @@
     var self = this;
     var r = this.topic.result(this.answers);
     var summary = this.summary();
-    track('guide_check_result', this.params({ result_type: r.type, reason: this.answers.reason || '' }));
+    track('guide_check_result', this.params({ result_type: r.type, reason: this.answers.reason || this.answers.why || '' }));
 
     this.stage.innerHTML = '';
     var card = el('div', 'sec-checker-result');
@@ -576,6 +671,8 @@
     }
     card.appendChild(actions);
 
+    if (r.remind && r.honest) card.appendChild(this.reminder(r));
+
     // Skip a "read next" link that points back at the guide being read.
     var here = window.location.pathname.replace(/\.html$/, '').replace(/^\//, '');
     if (r.read && r.read.href !== here) {
@@ -597,6 +694,51 @@
 
     this.stage.appendChild(card);
     this.focus();
+  };
+
+  // Three-month reminder. It goes in the reader's own calendar, so nothing
+  // about them is collected or stored and it never logs as an enquiry.
+  GuideCheck.prototype.reminder = function (r) {
+    var self = this;
+    var now = new Date();
+    var due = new Date(now.getFullYear(), now.getMonth() + 3, now.getDate());
+    // 30 Nov + 3 months has no matching day, so step back to the month's end.
+    if (due.getDate() !== now.getDate()) due = new Date(now.getFullYear(), now.getMonth() + 4, 0);
+    var next = new Date(due.getFullYear(), due.getMonth(), due.getDate() + 1);
+    function ymd(d) {
+      return d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    }
+    var link = window.location.origin + window.location.pathname + '#send-photos';
+    var title = 'Check the crack marks on the wall';
+    var notes = 'Has the crack gone past the pencil marks or come back after filling? If so, send a photo to Panoptic Design: ' + link;
+    function esc(t) { return t.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,'); }
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Panoptic Design//Crack reminder//EN', 'BEGIN:VEVENT',
+      'UID:crack-' + now.getTime() + '@panopticdesign.co.uk',
+      'DTSTAMP:' + now.toISOString().replace(/[-:]|\.\d{3}/g, ''),
+      'DTSTART;VALUE=DATE:' + ymd(due), 'DTEND;VALUE=DATE:' + ymd(next),
+      'SUMMARY:' + esc(title), 'DESCRIPTION:' + esc(notes).replace(/(.{60})/g, '$1\r\n '),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(title), 'TRIGGER:PT9H', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+
+    var box = el('div', 'guide-check-remind');
+    box.appendChild(el('p', 'sec-checker-body', 'Mark the crack and send us a photo if it moves. Add a reminder for ' +
+      due.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) +
+      '. It goes in your own calendar and we do not collect any details.'));
+    var row = el('div', 'sec-checker-actions');
+    var file = el('a', 'btn btn-outline', 'Add to calendar');
+    file.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    file.download = 'check-the-crack.ics';
+    var google = el('a', 'btn btn-outline', 'Google Calendar');
+    google.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
+      '&dates=' + ymd(due) + '/' + ymd(next) + '&details=' + encodeURIComponent(notes);
+    google.target = '_blank';
+    google.rel = 'noopener';
+    [[file, 'reminder_file'], [google, 'reminder_google']].forEach(function (x) {
+      x[0].addEventListener('click', function () { track('guide_check_cta', self.params({ cta: x[1], result_type: r.type })); });
+      row.appendChild(x[0]);
+    });
+    box.appendChild(row);
+    return box;
   };
 
   // Write the answers into the page's WhatsApp mini-form (logged to the sheet

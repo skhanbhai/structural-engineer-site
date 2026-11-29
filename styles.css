@@ -149,7 +149,8 @@ section { padding: var(--section-y) 0; position: relative; }
 #faqs,
 #enquiry,
 #send-details,
-#send-photos { scroll-margin-top: 88px; }
+#send-photos,
+#quick-check { scroll-margin-top: 88px; }
 
 /* RSJ page Ads sitelinks deep-link to individual service cards, and the
    services page deep-links to individual extension-type cards; keep their
@@ -4128,3 +4129,10 @@ body.has-cookie-banner .whatsapp-fab {
   .guides-facts { grid-template-columns: 1fr; }
   .guide-feature h3 { max-width: none; }
 }
+
+/* Three-month crack reminder inside a quick-check result (guide-check.js). */
+.guide-check-remind {
+  border-top: var(--hairline-soft);
+  padding-top: 1.25rem;
+}
+.guide-check-remind .sec-checker-actions { margin-top: 0.5rem; }
