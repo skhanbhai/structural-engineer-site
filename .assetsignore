@@ -46,3 +46,7 @@ leads/**
 .playwright-mcp/**
 scripts
 scripts/**
+
+# GitHub Actions workflows — repo tooling, not part of the site
+.github
+.github/**

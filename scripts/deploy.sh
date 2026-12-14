@@ -55,3 +55,9 @@ fi
 
 echo
 echo "Deploy verified."
+
+# Make sure Cloudflare is not blocking search or AI crawlers. This is a
+# dashboard setting, so it also runs daily in GitHub Actions. A failure here
+# never rolls back the deploy, it just shouts.
+echo
+scripts/check-ai-access.sh || echo "  warn Crawlers are blocked (see above). The deploy itself is fine."
