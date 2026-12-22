@@ -457,16 +457,6 @@ section { padding: var(--section-y) 0; position: relative; }
 @media (max-width: 760px) {
   .hero { padding-bottom: clamp(2rem, 5vw, 3rem); }
 }
-.hero-meta-row {
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
-  padding-bottom: clamp(2rem, 5vw, 4rem);
-  border-bottom: var(--hairline-soft);
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-.hero-meta-row .meta {
-  font-family: var(--ff-mono); font-size: 0.72rem; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--muted);
-}
 
 .hero-grid {
   display: grid;
