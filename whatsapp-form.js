@@ -188,14 +188,40 @@
 
   var lastTrigger = null;
 
+  // Project type to preselect per page, so a visitor who already told us the
+  // problem by choosing the page only has to type a postcode.
+  var PAGE_PROJECT_TYPES = [
+    [/chimney/, 'Chimney breast removal'],
+    [/crack|subsidence/, 'Crack inspection / structural concern'],
+    [/survey/, 'Structural report / survey'],
+    [/rsj|load-bearing/, 'RSJ / steel beam / internal wall removal'],
+    [/extension/, 'Rear / side / wrap-around extension']
+  ];
+
+  function preselectProjectType(modal) {
+    var select = modal.querySelector('select[name="projectType"]');
+    if (!select || select.value) return;
+    var path = window.location.pathname;
+    for (var i = 0; i < PAGE_PROJECT_TYPES.length; i++) {
+      if (PAGE_PROJECT_TYPES[i][0].test(path)) {
+        select.value = PAGE_PROJECT_TYPES[i][1];
+        return;
+      }
+    }
+  }
+
   function openModal(modal, trigger) {
     if (!modal) return;
+    preselectProjectType(modal);
     modal.hidden = false;
     modal.removeAttribute('aria-hidden');
     document.body.classList.add('no-scroll');
     lastTrigger = trigger || null;
     setTimeout(function () {
       var first = modal.querySelector('select, input:not([type="hidden"]):not([tabindex="-1"]), textarea');
+      if (first && first.name === 'projectType' && first.value) {
+        first = modal.querySelector('input[name="postcode"]') || first;
+      }
       if (first) { try { first.focus(); } catch (_) {} }
     }, 50);
     track('whatsapp_modal_open', { page_path: window.location.pathname });
@@ -245,6 +271,16 @@
         e.preventDefault();
         var modal = closer.closest('.wa-modal');
         if (modal) closeModal(modal);
+        return;
+      }
+
+      // In-page CTAs ([data-whatsapp]) used to open wa.me directly, so those
+      // enquiries never reached the sheet. Route them through the same logged
+      // form on every page. The wa.me href stays as the no-JS fallback.
+      var cta = e.target.closest && e.target.closest('[data-whatsapp]');
+      if (cta && openWhatsAppModal(cta)) {
+        e.preventDefault();
+        e.stopPropagation();
         return;
       }
 
@@ -414,7 +450,7 @@
           '<span aria-hidden="true">&times;</span>' +
         '</button>' +
         '<h2 id="wa-modal-title">Open WhatsApp with your details ready to send.</h2>' +
-        '<p class="wa-modal-sub">Project type and postcode are enough to start. Brief details are optional but help us reply with the right information.</p>' +
+        '<p class="wa-modal-sub">Project type and postcode are enough to start. Brief details are optional. You can add photos once WhatsApp opens.</p>' +
         '<form class="contact-form js-whatsapp-form" id="whatsappFormModal" aria-label="WhatsApp enquiry" novalidate>' +
           '<div class="form-honey" aria-hidden="true">' +
             '<label for="wa-modal-honey">Leave this field empty</label>' +
