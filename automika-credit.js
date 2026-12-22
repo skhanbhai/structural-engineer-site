@@ -66,7 +66,7 @@
     mark.href   = CREDIT_URL;
     mark.target = '_blank';
     mark.rel    = 'noopener';
-    mark.setAttribute('aria-label', 'Automika - Web Design & Development');
+    mark.setAttribute('aria-label', 'Automika Web Design & Development');
     mark.setAttribute('data-automika-credit-link', '');
     mark.appendChild(document.createTextNode('Automika'));
 

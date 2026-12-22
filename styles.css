@@ -3309,7 +3309,7 @@ body.has-cookie-banner .whatsapp-fab {
 .sec-checker-group { margin-bottom: 1.75rem; }
 .sec-checker-group.is-missing .sec-checker-q { color: #B4321C; }
 .sec-checker-group.is-missing .sec-checker-q::after {
-  content: " — please choose one";
+  content: " (please choose one)";
   font-size: 0.8rem;
   font-weight: 400;
 }

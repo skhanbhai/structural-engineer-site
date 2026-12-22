@@ -425,7 +425,7 @@
     // Chimney breast removed without Building Regs sign-off guide. Feeds the
     // chimney page (the Regularisation ad group's landing page).
     chimney_nocert: {
-      service: 'Removed chimney breast - regularisation',
+      service: 'Removed chimney breast (regularisation)',
       secondary: { href: 'chimney-breast-removal-structural-engineer-london', label: 'Chimney breast removal' },
       questions: [
         {
