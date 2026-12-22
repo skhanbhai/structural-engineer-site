@@ -283,7 +283,7 @@
     btn.disabled = true;
     var originalLabel = btn.innerHTML;
     btn.innerHTML = 'Sending&hellip;';
-    setStatus(form, 'pending', 'Sending&hellip;');
+    setStatus(form, 'pending', 'Sending\u2026');
 
     var payload = buildPayload(form);
 
@@ -348,7 +348,7 @@
         btn.disabled = false;
         btn.innerHTML = originalLabel;
         setStatus(form, 'error',
-          'Sorry, we couldn&rsquo;t send that. Please try again or email ' +
+          'Sorry, we couldn\u2019t send that. Please try again or email ' +
           (CONFIG.publicEmail || 'info@panopticdesign.co.uk') + ' directly.');
       });
   }
