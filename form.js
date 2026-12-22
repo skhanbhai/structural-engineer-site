@@ -123,7 +123,7 @@
         msg = 'Enter a valid email address.';
       } else if (el.type === 'checkbox' && el.required && !el.checked) {
         msg = 'Please tick to confirm.';
-      } else if (el.name === 'postcode' && el.value && !/^[A-Za-z]{1,2}\d[A-Za-z0-9]?\s?\d[A-Za-z]{2}$/.test(el.value.trim())) {
+      } else if (el.name === 'postcode' && el.value && !/^[A-Za-z]{1,2}\d[A-Za-z0-9]?(\s?\d[A-Za-z]{2})?$/.test(el.value.trim())) {
         msg = 'Enter a valid UK postcode.';
       }
 

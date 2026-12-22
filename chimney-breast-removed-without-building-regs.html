@@ -510,6 +510,62 @@
       </div>
     </section>
 
+    <!-- EMAIL FORM - for readers who do not use WhatsApp -->
+    <section id="enquiry">
+      <div class="container-wide">
+        <form class="enquiry-inline js-enquiry-form" id="cbnrEnquiryForm" data-form-route="quick_form" aria-label="Prefer email? Send the details here" novalidate>
+          <p class="form-heading">Prefer email? Send the details here</p>
+          <p class="form-sub">Fields marked * are required. You can send the survey or photos when we reply.</p>
+
+          <div class="form-honey" aria-hidden="true">
+            <label for="honey-cbnr">Leave this field empty</label>
+            <input type="text" id="honey-cbnr" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-row two">
+            <div class="field">
+              <label for="cbnr-name">Your name *</label>
+              <input type="text" id="cbnr-name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="cbnr-email">Email *</label>
+              <input type="email" id="cbnr-email" name="email" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-row two">
+            <div class="field">
+              <label for="cbnr-phone">Phone</label>
+              <input type="tel" id="cbnr-phone" name="phone" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="cbnr-postcode">Property postcode *</label>
+              <input type="text" id="cbnr-postcode" name="postcode" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. SW6 2AD or SW6">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="cbnr-message">What do you know about the removal? *</label>
+              <textarea id="cbnr-message" name="message" required placeholder="Which floor it was on, whether the stack is still there and whether you are buying, selling or staying."></textarea>
+            </div>
+          </div>
+
+          <input type="hidden" name="service" value="Structural report / survey">
+
+          <button type="submit" class="btn btn-accent" style="width: 100%; padding: 1.1rem;">
+            Send enquiry <span class="arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="form-status" role="status" aria-live="polite"></div>
+
+          <p style="margin-top: 1rem; font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: center;">
+            We normally reply within one working day · No marketing follow-ups
+          </p>
+        </form>
+      </div>
+    </section>
+
     <!-- FINAL CTA -->
     <section class="cta-band">
       <div class="container-wide inner">
@@ -524,7 +580,7 @@
         </div>
         <div class="actions">
           <a class="btn btn-accent" data-whatsapp="cbnr-final-cta" target="_blank" rel="noopener" aria-label="Send chimney breast photos to Panoptic Design on WhatsApp">Send photos on WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="chimney-breast-removal-structural-engineer-london" class="btn btn-outline">Chimney breast removal <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="structural-engineer-report-house-purchase-london" class="btn btn-outline">Reports for buyers and sellers <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -552,6 +608,7 @@
             <li><a href="chimney-breast-removal-structural-engineer-london">Chimney breast removal</a></li>
             <li><a href="extension-structural-engineer-london">Extension structural engineer</a></li>
             <li><a href="crack-inspection-london">Crack inspection London</a></li>
+            <li><a href="structural-engineer-report-house-purchase-london">House purchase reports</a></li>
           </ul>
         </div>
         <div class="footer-col">

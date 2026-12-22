@@ -89,7 +89,7 @@
       var msg = '';
       if (el.required && !el.value.trim()) {
         msg = 'This field is required.';
-      } else if (el.name === 'postcode' && el.value && !/^[A-Za-z]{1,2}\d[A-Za-z0-9]?\s?\d[A-Za-z]{2}$/.test(el.value.trim())) {
+      } else if (el.name === 'postcode' && el.value && !/^[A-Za-z]{1,2}\d[A-Za-z0-9]?(\s?\d[A-Za-z]{2})?$/.test(el.value.trim())) {
         msg = 'Enter a valid UK postcode.';
       }
 
@@ -193,7 +193,7 @@
   var PAGE_PROJECT_TYPES = [
     [/chimney/, 'Chimney breast removal'],
     [/crack|subsidence/, 'Crack inspection / structural concern'],
-    [/survey/, 'Structural report / survey'],
+    [/survey|house-purchase/, 'Structural report / survey'],
     [/rsj|load-bearing/, 'RSJ / steel beam / internal wall removal'],
     [/extension/, 'Rear / side / wrap-around extension']
   ];

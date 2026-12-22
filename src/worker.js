@@ -36,6 +36,7 @@ const CLEAN_URL_PAGES = new Set([
   'project-detail',
   'thank-you',
   'crack-inspection-london',
+  'structural-engineer-report-house-purchase-london',
   'rsj-steel-beam-calculations-london',
   'chimney-breast-removal-structural-engineer-london',
   'extension-structural-engineer-london',
