@@ -29,6 +29,7 @@ const CLEAN_URL_PAGES = new Set([
   'about',
   'services',
   'contact',
+  'reviews',
   'projects',
   'process',
   'privacy',

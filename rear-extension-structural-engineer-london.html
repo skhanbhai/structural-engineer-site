@@ -161,15 +161,10 @@
               <a class="btn btn-accent" href="#quick-quote" data-cta-route="quick_form" aria-label="Go to the quote request form">Get a Quote <span class="arrow" aria-hidden="true">→</span></a>
               <a class="btn btn-outline" href="#send-details" data-cta-route="whatsapp" aria-label="Go to the WhatsApp enquiry section to send photos or plans">Send Photos on WhatsApp</a>
             </div>
+            <p class="google-rating"><a href="reviews"><span class="stars" aria-hidden="true">★★★★★</span> <strong>Rated 5.0 on Google</strong> <span class="gr-count">60+ reviews</span></a></p>
 
             <p class="hero-unsure">Not sure what you need? <a href="#enquiry" data-cta-route="qualifier">Check your project <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
 
-            <p class="hero-proof">
-              &ldquo;One of the best experiences we&rsquo;ve had with a structural
-              engineer. We&rsquo;ve been in the construction industry for over
-              two decades.&rdquo;
-              <span class="hero-proof-src">Google review</span>
-            </p>
 
             <p class="hero-price-note">
               Typical fees for a 3-bed terraced or semi-detached house, drawings
@@ -244,6 +239,10 @@
          Section 07 enquiry flow and submits through the same .js-enquiry-form flow -->
     <section id="quick-quote" aria-labelledby="quick-quote-h">
       <div class="container-wide">
+        <figure class="form-review">
+          <blockquote>&ldquo;My builders were in touch with him throughout the building work and it all went to plan, without a hitch.&rdquo;</blockquote>
+          <figcaption><span class="stars" aria-hidden="true">★★★★★</span> <strong>Caroline Fourie</strong> <span>Renovation · Google review</span></figcaption>
+        </figure>
         <form class="enquiry-inline js-enquiry-form" id="rearExtCompactEnquiryForm" data-form-route="quick_form" aria-label="Quick rear extension calculation quote enquiry">
           <p class="form-heading" id="quick-quote-h">Know what you need? Request a quote</p>
           <p class="form-sub">Send your postcode and a short project description. We&rsquo;ll ask for anything else required and confirm whether photos and plans are enough or a site visit is needed before quoting.</p>
@@ -309,38 +308,37 @@
           </div>
           <div>
             <h2 id="reviews-h">What clients say.</h2>
-            <p class="lead">Google reviews from the homeowners, architects and contractors we work alongside on residential schemes.</p>
+            <p class="lead">Google reviews about extension and building work.</p>
           </div>
         </div>
         <div class="testimonials-grid">
           <article class="testimonial">
             <div class="stars" aria-label="5 out of 5">★★★★★</div>
-            <blockquote>&ldquo;I run a small architecture studio based in London and Leeds, and in the last couple of years I&rsquo;ve worked closely with Vijay on a number of different schemes.&rdquo;</blockquote>
+            <blockquote>&ldquo;He was very responsive and happy to explain his drawings to me and what the work entailed. Contractors who worked from the drawings and calculations found them very clear and easy to understand.&rdquo;</blockquote>
             <div class="attrib">
-              <strong>Robert Wills</strong>
-              <span>Architect · London &amp; Leeds</span>
+              <strong>Clive</strong>
+              <span>Rear kitchen extension · Google review</span>
             </div>
           </article>
           <article class="testimonial">
             <div class="stars" aria-label="5 out of 5">★★★★★</div>
-            <blockquote>&ldquo;One of the best experiences we&rsquo;ve had with a structural engineer. Professionalism, depth of knowledge, and the ability to provide practical solutions. We&rsquo;ve been in the construction industry for over two decades.&rdquo;</blockquote>
+            <blockquote>&ldquo;Always helpful and patient when we had questions, delivered on time, and when our builder had a few recommendations to streamline the work he was able to factor that in.&rdquo;</blockquote>
+            <div class="attrib">
+              <strong>Aaron Magnus-Moore</strong>
+              <span>Extension · Google review</span>
+            </div>
+          </article>
+          <article class="testimonial">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>&ldquo;We&rsquo;ve been in the construction industry for over two decades as a family business, and this was one of the best experiences we&rsquo;ve had with a structural engineer.&rdquo;</blockquote>
             <div class="attrib">
               <strong>Linas R.</strong>
-              <span>Contractor · Family business</span>
-            </div>
-          </article>
-          <article class="testimonial">
-            <div class="stars" aria-label="5 out of 5">★★★★★</div>
-            <blockquote>&ldquo;Vijay was absolutely amazing and we cannot recommend Panoptic Design more highly. Our previous structural engineer fell ill and Vijay was super responsive to our call, managing a site visit within a few days.&rdquo;</blockquote>
-            <div class="attrib">
-              <strong>Michael Thomas</strong>
-              <span>Homeowner · Emergency cover</span>
+              <span>Family construction business · Google review</span>
             </div>
           </article>
         </div>
-        <!-- TODO: swap the Maps search URL for the canonical GBP share link when Vijay sends it. -->
         <p class="testimonials-source">
-          <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Panoptic+Design+Consulting+London" target="_blank" rel="noopener">Read all our reviews on Google <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-arrow" href="reviews">Read more reviews by type of job <span class="arrow" aria-hidden="true">→</span></a>
         </p>
       </div>
     </section>
@@ -654,6 +652,10 @@
              aria-label="Rear extension structural calculations enquiry">
           <div class="sec-checker-stage" data-checker-steps></div>
 
+          <figure class="form-review">
+            <blockquote>&ldquo;Always helpful and patient when we had questions, delivered on time, and when our builder had a few recommendations to streamline the work he was able to factor that in.&rdquo;</blockquote>
+            <figcaption><span class="stars" aria-hidden="true">★★★★★</span> <strong>Aaron Magnus-Moore</strong> <span>Extension · Google review</span></figcaption>
+          </figure>
           <form class="enquiry-inline js-enquiry-form sec-checker-form" data-checker-contact id="rearExtensionEnquiryForm" data-form-route="qualifier_form" aria-label="Rear extension structural calculations enquiry details">
             <!-- Honeypot (hidden from users, visible to bots filling all fields) -->
             <div class="form-honey" aria-hidden="true">
@@ -730,6 +732,10 @@
           </div>
         </div>
 
+        <figure class="form-review form-review--narrow">
+          <blockquote>&ldquo;He supported with any questions that arose from us, the builders, and worked well alongside the architect and building control to help secure required approvals for our residential project.&rdquo;</blockquote>
+          <figcaption><span class="stars" aria-hidden="true">★★★★★</span> <strong>Luca Sardo</strong> <span>Residential project · Google review</span></figcaption>
+        </figure>
         <form class="contact-form js-whatsapp-form" id="whatsappFormRearExtension" aria-label="Quick WhatsApp rear extension calculations enquiry" novalidate>
           <input type="hidden" name="projectType" value="Rear extension structural calculations">
           <div class="form-honey" aria-hidden="true">
@@ -826,6 +832,7 @@
           <ul>
                         <li><a href="process">Process</a></li>
             <li><a href="about">About</a></li>
+            <li><a href="reviews">Client reviews</a></li>
             <li><a href="contact">Contact</a></li>
             <li><a href="privacy">Privacy notice</a></li>
             <li><a href="cookie-policy">Cookie policy</a></li>

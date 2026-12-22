@@ -4136,3 +4136,24 @@ body.has-cookie-banner .whatsapp-fab {
   padding-top: 1.25rem;
 }
 .guide-check-remind .sec-checker-actions { margin-top: 0.5rem; }
+
+/* Google rating line and the short review beside each form. The count moves
+   up in tens ("60+") so it never goes out of date between updates. */
+.google-rating { margin-top: 1.1rem; font-size: 0.95rem; line-height: 1.5; }
+.google-rating a { color: inherit; text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; }
+.google-rating strong { font-weight: 600; }
+.google-rating .stars, .form-review .stars { color: var(--orange); letter-spacing: 0.08em; }
+.google-rating .gr-count { font-size: 0.82rem; opacity: 0.8; text-decoration: underline; text-underline-offset: 3px; }
+.form-review {
+  margin: 0 auto 1.25rem;
+  max-width: 920px;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--orange);
+  background: var(--surface);
+  color: var(--ink);
+}
+.form-review--narrow { max-width: 720px; }
+.form-review--left { margin-left: 0; margin-bottom: 2rem; }
+.form-review blockquote { margin: 0; font-size: 1rem; line-height: 1.5; }
+.form-review figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0.15rem 0.5rem; }
+.review-group h2 { margin-bottom: 1.5rem; }
