@@ -657,7 +657,10 @@
       if (typeof window.openWhatsAppModal === 'function' && window.openWhatsAppModal(wa)) {
         e.preventDefault();
         var details = document.querySelector('#waModal [name="message"]');
-        if (details && !details.value) details.value = summary;
+        if (details && (!details.value || details.value === details.getAttribute('data-prefill'))) {
+          details.value = summary;
+          details.setAttribute('data-prefill', summary);
+        }
       }
     });
     actions.appendChild(wa);

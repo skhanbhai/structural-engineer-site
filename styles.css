@@ -2809,7 +2809,7 @@ body.no-scroll { overflow: hidden; touch-action: none; }
 .wa-modal {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 1200; /* above the cookie banner (1100), which hid the submit button on phones */
   display: flex;
   align-items: center;
   justify-content: center;
