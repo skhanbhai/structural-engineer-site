@@ -150,7 +150,7 @@
   function renderSuccess(form, ref) {
     form.innerHTML =
       '<div class="form-success" role="status" aria-live="polite">' +
-        '<h3>Thank you - your enquiry has been sent.</h3>' +
+        '<h3>Thank you. Your enquiry has been sent.</h3>' +
         '<p>We normally reply within one working day. If it&rsquo;s urgent, call <a href="tel:447940540903">07940 540903</a>.</p>' +
         '<p class="form-ref">Ref &middot; ' + (ref || makeRef()) + '</p>' +
       '</div>';
@@ -348,7 +348,7 @@
         btn.disabled = false;
         btn.innerHTML = originalLabel;
         setStatus(form, 'error',
-          'Sorry - we couldn&rsquo;t send that. Please try again, or email ' +
+          'Sorry, we couldn&rsquo;t send that. Please try again or email ' +
           (CONFIG.publicEmail || 'info@panopticdesign.co.uk') + ' directly.');
       });
   }
