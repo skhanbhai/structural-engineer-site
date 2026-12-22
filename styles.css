@@ -1822,6 +1822,9 @@ section { padding: var(--section-y) 0; position: relative; }
   border-bottom: var(--hairline);
 }
 .split-header > * { min-width: 0; }
+@media (min-width: 961px) {
+  .split-header > .link-arrow { grid-column: 3; }
+}
 .split-header h2 { font-size: clamp(1.65rem, 2.8vw, 2.25rem); }
 .split-header .tail {
   font-family: var(--ff-mono);

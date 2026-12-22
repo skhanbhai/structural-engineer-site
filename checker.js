@@ -313,8 +313,8 @@
           r.type = 'loft_maybe_not';
           r.verdict = 'You may not need an engineer';
           r.title = 'Light storage boarding may not need calculations.';
-          r.body.push('Boarding a loft for genuinely light storage often doesn’t need an engineer.');
-          r.body.push('One honest caution: ceiling joists in many houses were never designed to carry storage. If you’re planning to load it up, or might later turn it into a room, a quick check now is cheap insurance.');
+          r.body.push('Boarding a loft for light storage often doesn’t need an engineer.');
+          r.body.push('One caution: ceiling joists in many houses were never designed to carry storage. If you’re planning to load it up, or might later turn it into a room, a quick check now is cheap insurance.');
           r.honest = true;
         } else {
           r.title = 'A loft conversion needs structural design.';
@@ -332,7 +332,7 @@
           r.verdict = 'Probably nothing to worry about';
           r.title = 'Hairline cracks are usually cosmetic.';
           r.body.push('Fine hairline cracking is common and usually down to seasonal movement or plaster shrinkage rather than a structural problem.');
-          r.body.push('If a crack keeps reopening, gets wider, or you’d simply like peace of mind, our photo-first crack inspection is the low-fuss way to check: send photos and we’ll tell you honestly whether it needs a closer look.');
+          r.body.push('If a crack keeps reopening, gets wider, or you’d simply like peace of mind, our photo-first crack inspection is the easy way to check. Send photos and we’ll tell you whether it needs a closer look.');
           r.honest = true;
         } else {
           r.type = 'cracks_inspect';
@@ -341,7 +341,7 @@
           r.body.push(answers.crackWidth === 'growing'
             ? 'Cracks that are growing or spreading, or doors and windows starting to stick, are the signs we take most seriously. They don’t automatically mean subsidence, but they do mean it’s worth understanding what’s moving and why.'
             : 'Cracks wide enough to fit a coin in are worth understanding properly. Most have straightforward causes, but that’s exactly what an inspection confirms.');
-          r.body.push('Start with our photo-first crack inspection: send photos, and we’ll advise whether a site visit is needed. No unnecessary reports, no scare stories.');
+          r.body.push('Start with our photo-first crack inspection: send photos, and we’ll advise whether a site visit is needed. If you don’t need a report, we’ll say so.');
           r.needs.push('Photo review', 'Crack inspection if needed');
         }
         r.crackRoute = true;
@@ -351,7 +351,7 @@
         r.type = 'other_advice';
         r.verdict = 'Tell us what you’re planning';
         r.title = 'Every project is different. Describe yours and we’ll advise.';
-        r.body.push('If your project changes, removes or adds structure (walls, beams, floors, roofs, openings), the honest answer is: possibly, and it’s quick to find out. Send a short description with your postcode and we’ll tell you whether an engineer is needed and what the next step looks like.');
+        r.body.push('If your project changes, removes or adds structure (walls, beams, floors, roofs, openings), you might need one and it’s quick to find out. Send a short description with your postcode and we’ll tell you whether an engineer is needed and what the next step looks like.');
         break;
     }
 
@@ -805,7 +805,7 @@
     var self = this;
     var summary = summarise(this.answers, this.service);
 
-    var h = el('h3', 'sec-checker-q', 'Nearly there. Where should we send the right next step?');
+    var h = el('h3', 'sec-checker-q', 'Nearly there. Where should we send our reply?');
     h.setAttribute('tabindex', '-1');
     this.stage.appendChild(h);
     this.stage.appendChild(el('p', 'sec-checker-recap', summary));
