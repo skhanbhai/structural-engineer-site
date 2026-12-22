@@ -314,7 +314,7 @@
           r.verdict = 'You may not need an engineer';
           r.title = 'Light storage boarding may not need calculations.';
           r.body.push('Boarding a loft for light storage often doesn’t need an engineer.');
-          r.body.push('One caution: ceiling joists in many houses were never designed to carry storage. If you’re planning to load it up, or might later turn it into a room, a quick check now is cheap insurance.');
+          r.body.push('One caution: ceiling joists in many houses were never designed to carry storage. If you’re planning to load it up or might later turn it into a room, a quick check now is cheap insurance.');
           r.honest = true;
         } else {
           r.title = 'A loft conversion needs structural design.';
@@ -332,7 +332,7 @@
           r.verdict = 'Probably nothing to worry about';
           r.title = 'Hairline cracks are usually cosmetic.';
           r.body.push('Fine hairline cracking is common and usually down to seasonal movement or plaster shrinkage rather than a structural problem.');
-          r.body.push('If a crack keeps reopening, gets wider, or you’d simply like peace of mind, our photo-first crack inspection is the easy way to check. Send photos and we’ll tell you whether it needs a closer look.');
+          r.body.push('If a crack keeps reopening, gets wider or you’d simply like peace of mind, our photo-first crack inspection is the easy way to check. Send photos and we’ll tell you whether it needs a closer look.');
           r.honest = true;
         } else {
           r.type = 'cracks_inspect';
@@ -341,7 +341,7 @@
           r.body.push(answers.crackWidth === 'growing'
             ? 'Cracks that are growing or spreading, or doors and windows starting to stick, are the signs we take most seriously. They don’t automatically mean subsidence, but they do mean it’s worth understanding what’s moving and why.'
             : 'Cracks wide enough to fit a coin in are worth understanding properly. Most have straightforward causes, but that’s exactly what an inspection confirms.');
-          r.body.push('Start with our photo-first crack inspection: send photos, and we’ll advise whether a site visit is needed. If you don’t need a report, we’ll say so.');
+          r.body.push('Start with our photo-first crack inspection: send photos and we’ll advise whether a site visit is needed. If you don’t need a report, we’ll say so.');
           r.needs.push('Photo review', 'Crack inspection if needed');
         }
         r.crackRoute = true;
