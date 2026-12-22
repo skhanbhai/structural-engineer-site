@@ -61,3 +61,18 @@ echo "Deploy verified."
 # never rolls back the deploy, it just shouts.
 echo
 scripts/check-ai-access.sh || echo "  warn Crawlers are blocked (see above). The deploy itself is fine."
+
+# Tell Bing (and the other IndexNow engines) every page in the sitemap may
+# have changed. ChatGPT and Copilot search through Bing's index, which on
+# 13 Dec 2026 still held old titles weeks after a change. The key file
+# e701ce0266cfa002a7a50262cea3a2bf.txt at the site root proves ownership.
+# A failed ping never fails the deploy.
+echo
+echo "Pinging IndexNow..."
+urls=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+body=$(printf '{"host":"www.panopticdesign.co.uk","key":"e701ce0266cfa002a7a50262cea3a2bf","keyLocation":"%s/e701ce0266cfa002a7a50262cea3a2bf.txt","urlList":%s}' "$SITE" "$urls")
+code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json; charset=utf-8' --data "$body" https://api.indexnow.org/indexnow || true)
+case "$code" in
+  200|202) echo "  ok   IndexNow accepted the sitemap URLs ($code)" ;;
+  *)       echo "  warn IndexNow returned $code (deploy is still fine)" ;;
+esac
