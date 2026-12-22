@@ -650,8 +650,15 @@
     wa.href = whatsappUrl(summary);
     wa.target = '_blank';
     wa.rel = 'noopener';
-    wa.addEventListener('click', function () {
+    wa.addEventListener('click', function (e) {
       track('tool_cta_click', self.trackParams({ cta: 'whatsapp', result_type: result.type }));
+      // Open the logged form with the answers filled in, so the enquiry
+      // reaches the sheet. The wa.me href stays as the fallback.
+      if (typeof window.openWhatsAppModal === 'function' && window.openWhatsAppModal(wa)) {
+        e.preventDefault();
+        var details = document.querySelector('#waModal [name="message"]');
+        if (details && !details.value) details.value = summary;
+      }
     });
     actions.appendChild(wa);
     card.appendChild(actions);

@@ -399,7 +399,7 @@
     var modal = form.closest('.wa-modal');
     if (modal) {
       // Modal context - brief confirmation, then close.
-      setStatus(form, 'success', 'WhatsApp opened in a new tab. We&rsquo;ve logged your enquiry.');
+      setStatus(form, 'success', 'WhatsApp opened in a new tab. We\u2019ve logged your enquiry.');
       setTimeout(function () {
         closeModal(modal);
         form.reset();
