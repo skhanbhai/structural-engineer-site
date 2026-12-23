@@ -3433,8 +3433,8 @@ body.has-cookie-banner .whatsapp-fab {
 }
 
 /* ============================================================
-   Automika agency credit banner (injected sitewide directly
-   after </footer> by automika-credit.js).
+   Automika agency credit banner (static HTML on every page, directly
+   after </footer>; automika-credit.js only tracks clicks).
 
    Ported verbatim from snippets/agency-credit-banner.html in
    the Fosters Electrics repo. Prefixed am- and deliberately
