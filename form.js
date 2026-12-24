@@ -88,7 +88,7 @@
       postcode:     readField(form, 'postcode'),
       service:      readField(form, 'service') || readField(form, 'scope'),
       projectType:  readField(form, 'projectType'),
-      timeline:     readField(form, 'timeline'),
+      timeline:     [readField(form, 'timeline'), readField(form, 'deadline')].filter(Boolean).join('. '),
       message:      readField(form, 'message'),
       preferredContact: 'Email',
       sourcePage:   sourcePageLabel(source),
@@ -286,8 +286,10 @@
     setStatus(form, 'pending', 'Sending\u2026');
 
     var payload = buildPayload(form);
+    var flagged = window.PANOPTIC_TIMING
+      ? window.PANOPTIC_TIMING.flag(payload, readField(form, 'deadline')) : payload;
 
-    postToWebhook(payload)
+    postToWebhook(flagged)
       .then(function (result) {
         if (result && result.confirmed === true &&
             window.PANOPTIC_ANALYTICS &&
@@ -355,6 +357,7 @@
 
   function enhance(form) {
     form.setAttribute('novalidate', 'novalidate');
+    if (window.PANOPTIC_TIMING) window.PANOPTIC_TIMING.attach(form);
 
     // form_start - first focus into any field, once per form per pageview.
     // For the checker qualifier this fires when the visitor reaches the

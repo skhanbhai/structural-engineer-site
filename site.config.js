@@ -48,3 +48,96 @@
      Web App (Manage deployments -> Edit -> New version -> Deploy).
      ------------------------------------------------------------- */
 })();
+
+/* ============================================================
+   "When do you need it?" - one optional question on every enquiry
+   and WhatsApp form, added here so the wording lives in one place.
+   form.js and whatsapp-form.js call attach() and flag().
+
+   Express is only offered for services it covers (EXPRESS_SERVICES).
+   flag() puts EXPRESS: or URGENT: at the front of projectType, which
+   the Apps Script uses for the email subject and the sheet's
+   "Project type" column, so neither needs changing.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var EXPRESS_SERVICES = /extension|loft/i;
+  var EXPRESS = 'Express: within 3 working days (50% extra)';
+  var URGENT  = 'As soon as possible';
+  var OPTIONS = ['No fixed deadline', 'Within the next month', URGENT];
+  var count = 0;
+
+  function serviceOf(form) {
+    var el = form.elements['service'] || form.elements['projectType'];
+    return el ? String(el.value || '') : '';
+  }
+
+  function refresh(form) {
+    var select = form.elements['deadline'];
+    if (!select) return;
+    var option = select.querySelector('option[data-express]');
+    var covered = EXPRESS_SERVICES.test(serviceOf(form));
+    if (covered && !option) {
+      option = document.createElement('option');
+      option.textContent = EXPRESS;
+      option.setAttribute('data-express', '');
+      select.appendChild(option);
+      if (form.getAttribute('data-want-express') && !select.value) select.value = EXPRESS;
+    } else if (!covered && option) {
+      if (select.value === EXPRESS) select.value = URGENT;
+      option.remove();
+    }
+  }
+
+  function attach(form) {
+    if (form.elements['deadline']) return;
+    var id = 'deadline-' + (++count);
+    var row = document.createElement('div');
+    row.className = 'form-row';
+    row.innerHTML =
+      '<div class="field"><label for="' + id + '">When do you need it?</label>' +
+      '<select id="' + id + '" name="deadline"><option value="">Select one (optional)</option>' +
+      OPTIONS.map(function (o) { return '<option>' + o + '</option>'; }).join('') +
+      '</select></div>';
+    var area = form.querySelector('textarea[name="message"]');
+    var before = (area && area.closest('.form-row')) || form.querySelector('button[type="submit"]');
+    before.parentNode.insertBefore(row, before);
+    refresh(form);
+    form.addEventListener('change', function () { refresh(form); });
+    form.addEventListener('focusin', function () { refresh(form); });
+  }
+
+  function wantExpress(form) {
+    if (!form) return;
+    form.setAttribute('data-want-express', '1');
+    var select = form.elements['deadline'];
+    if (select && select.querySelector('option[data-express]')) select.value = EXPRESS;
+  }
+
+  // Copy of the payload with the flag added. The original stays clean for
+  // analytics and the WhatsApp message.
+  function flag(payload, deadline) {
+    var prefix = deadline === EXPRESS ? 'EXPRESS: ' : deadline === URGENT ? 'URGENT: ' : '';
+    if (!prefix) return payload;
+    var copy = {};
+    Object.keys(payload).forEach(function (k) { copy[k] = payload[k]; });
+    copy.projectType = prefix + (payload.projectType || payload.service || 'General enquiry');
+    return copy;
+  }
+
+  // "Ask about express" buttons choose Express in the form they lead to.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.express a.btn[href^="#"]');
+    if (!a) return;
+    var target = document.querySelector(a.getAttribute('href'));
+    wantExpress(target && target.querySelector('.js-enquiry-form'));
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    if (/[?&]timing=express\b/.test(window.location.search)) {
+      wantExpress(document.querySelector('.js-enquiry-form'));
+    }
+  });
+
+  window.PANOPTIC_TIMING = { attach: attach, flag: flag };
+})();

@@ -53,6 +53,7 @@
       try {
         var custom = override(payload);
         if (custom) {
+          if (payload.timeline) custom += '\nNeeded: ' + payload.timeline;
           return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(custom);
         }
       } catch (_) {}
@@ -64,6 +65,7 @@
       'Property postcode: ' + (payload.postcode || '')
     ];
     if (payload.message) lines.push('Brief details: ' + payload.message);
+    if (payload.timeline) lines.push('Needed: ' + payload.timeline);
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
   }
 
@@ -177,6 +179,7 @@
       projectType:      readField(form, 'projectType'),
       postcode:         readField(form, 'postcode'),
       message:          readField(form, 'message'),
+      timeline:         readField(form, 'deadline'),
       preferredContact: 'WhatsApp',
       sourcePage:       sourcePageLabel(source),
       source:           source,
@@ -328,7 +331,8 @@
     // Fire-and-forget log so the WhatsApp open below stays inside the
     // user-gesture stack and isn't blocked by the popup blocker. The
     // fetch reaches Apps Script even if the WhatsApp tab takes focus.
-    postToWebhook(payload);
+    postToWebhook(window.PANOPTIC_TIMING
+      ? window.PANOPTIC_TIMING.flag(payload, payload.timeline) : payload);
     track('whatsapp_logged_submit', {
       project_type: payload.projectType,
       postcode:     payload.postcode,
@@ -419,6 +423,7 @@
 
   function enhance(form) {
     form.setAttribute('novalidate', 'novalidate');
+    if (window.PANOPTIC_TIMING) window.PANOPTIC_TIMING.attach(form);
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
