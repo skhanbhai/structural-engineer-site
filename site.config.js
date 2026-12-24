@@ -62,7 +62,7 @@
 (function () {
   'use strict';
 
-  var EXPRESS_SERVICES = /extension|loft/i;
+  var EXPRESS_SERVICES = /extension|loft|steel beam|chimney breast removal/i;
   var EXPRESS = 'Express service (3 working days)';
   var URGENT  = 'As soon as possible';
   var OPTIONS = ['No fixed deadline', 'Within the next month', URGENT];
