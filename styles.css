@@ -4188,3 +4188,21 @@ body.has-cookie-banner .whatsapp-fab {
   .fees-table tbody th, .fees-table td { padding: 0; border: 0; width: auto; }
   .fees-table td:not(.fee) { grid-column: 1 / -1; grid-row: 2; font-size: 0.9rem; }
 }
+
+/* Express service panel */
+.express { background: var(--navy); color: rgba(255, 255, 255, 0.78); }
+.express-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+.express .eyebrow { color: rgba(255, 255, 255, 0.62); }
+.express h2 { color: #fff; margin: 1rem 0 1.25rem; }
+.express p { max-width: 54ch; line-height: 1.65; margin: 0 0 1rem; }
+.express .btn { margin-top: 0.75rem; }
+.express-fees { border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 1.5rem; }
+.express-fees .express-fees-title { color: #fff; font-weight: 500; margin-bottom: 0.5rem; }
+.express-fees dl { margin: 0; }
+.express-fees dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.express-fees dt { color: rgba(255, 255, 255, 0.78); }
+.express-fees dd { margin: 0; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.express-fees .express-fees-note { margin: 1rem 0 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.66); }
+.hero-price-note a[href="#express"], .common-item .tag a { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+@media (max-width: 860px) { .express-grid { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .express-fees dl > div { font-size: 0.93rem; } }
