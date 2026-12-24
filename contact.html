@@ -93,8 +93,10 @@
         <div class="crumbs">
           <a href="/">Overview</a> <span>/</span> <span>Contact</span>
         </div>
-        <h1>Get in touch.</h1>
-        <p class="lead">Send a few details about your project or give Vijay a ring. We normally reply within one working day, with a written quote within 48 hours. If it’s not for you, we won’t chase.</p>
+        <div class="contact-head">
+        <div class="contact-head-text">
+        <h1>Speak to a structural engineer.</h1>
+        <p class="lead">Tell us about your property and what you need help with. Vijay will normally get back to you within one working day, with a written quote within 48 hours. If it’s not for you, we won’t chase.</p>
         <p class="google-rating"><a href="reviews"><span class="stars" aria-hidden="true">★★★★★</span> <strong>Rated 5.0 on Google</strong> <span class="gr-count">60+ reviews</span></a></p>
 
         <!-- Quick channels - the three ways to reach us, visible on mobile and desktop. -->
@@ -118,15 +120,26 @@
             </button>
           </li>
         </ul>
+        </div>
+        <aside class="contact-person" aria-label="Who you will speak to">
+          <div class="contact-person-body">
+            <p class="contact-person-lbl">Who you’ll speak to</p>
+            <p class="contact-person-name">Vijay Mehta</p>
+            <p>Chartered structural engineer and member of the Institution of Structural Engineers (IStructE).</p>
+            <ul>
+              <li>Over 12 years in structural engineering</li>
+              <li>Founded Panoptic Design in 2022</li>
+              <li>Prepares or checks every set of calculations</li>
+            </ul>
+            <a href="about" class="link-arrow">More about Vijay <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+        </div>
       </div>
     </section>
 
     <section class="contact-section">
       <div class="container-wide">
-          <figure class="form-review form-review--left">
-            <blockquote>&ldquo;He supported with any questions that arose from us, the builders, and worked well alongside the architect and building control to help secure required approvals for our residential project.&rdquo;</blockquote>
-            <figcaption><span class="stars" aria-hidden="true">★★★★★</span> <strong>Luca Sardo</strong> <span>Residential project · Google review</span></figcaption>
-          </figure>
         <div class="contact-grid">
 
           <!-- FORM - appears first on mobile via CSS order. -->
@@ -186,7 +199,16 @@
             <div class="form-row">
               <div class="field">
                 <label for="message">Tell us about the project *</label>
-                <textarea id="message" name="message" required placeholder="What you're trying to achieve, any constraints and where you are in the process (thinking, planning applied for, builder lined up, etc.)."></textarea>
+                <p class="field-hint" id="message-hint">What you’re planning or worried about and where you’ve got to so far.</p>
+                <textarea id="message" name="message" required aria-describedby="message-hint"></textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="files">Photos or plans (optional)</label>
+                <p class="field-hint" id="files-hint">Up to 4 photos or PDFs. On a phone you can take a picture now.</p>
+                <input type="file" id="files" name="files" multiple accept="image/*,application/pdf" aria-describedby="files-hint">
               </div>
             </div>
 
@@ -209,7 +231,12 @@
           </form>
 
           <!-- LEFT-RAIL CONTACT INFO - supports the form on desktop, sits below it on mobile. -->
-          <aside class="contact-info" aria-label="More about responding">
+          <aside class="contact-info" aria-label="Reviews and practical details">
+            <figure class="form-review contact-review">
+              <blockquote>&ldquo;He supported with any questions that arose from us, the builders, and worked well alongside the architect and building control to help secure required approvals for our residential project.&rdquo;</blockquote>
+              <figcaption><span class="stars" aria-hidden="true">★★★★★</span> <strong>Luca Sardo</strong> <span>Residential project · Google review</span></figcaption>
+            </figure>
+
             <div class="block">
               <div class="lbl">Studio</div>
               <div class="val">London &amp; South East</div>
@@ -218,16 +245,7 @@
 
             <div class="block">
               <div class="lbl">What to send us</div>
-              <p class="note">If you have them already, send existing floor plans, sketches, wishlists, property photos and any planning correspondence. If not, just describe the project. We&rsquo;ll take it from there.</p>
-            </div>
-
-            <div class="block">
-              <div class="lbl">Response time</div>
-              <p class="note">
-                <strong>Enquiries:</strong> normally replied to within one working day.<br>
-                <strong>Written quotes:</strong> usually sent within 48 hours after review.<br>
-                <strong>Site visits:</strong> usually booked within 1&ndash;2 weeks.
-              </p>
+              <p class="note">Photos, floor plans, sketches or a survey if you have them. Add them to the form or send them on WhatsApp. If not, just describe the project and we&rsquo;ll take it from there.</p>
             </div>
 
             <div class="block">

@@ -4222,3 +4222,21 @@ body.has-cookie-banner .whatsapp-fab {
 .express--light h2, .express--light .express-fees .express-fees-title, .express--light .express-fees dd { color: var(--navy); }
 .express--light p, .express--light .eyebrow, .express--light .express-fees dt, .express--light .express-fees .express-fees-note { color: var(--ink-soft); }
 .express--light .express-fees, .express--light .express-fees dl > div { border-color: var(--rule); }
+
+/* ============ CONTACT PAGE: who you speak to, prompts and files ============ */
+.contact-head { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.contact-person { background: var(--surface); border: var(--hairline); }
+.contact-person img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; }
+.contact-person-body { padding: clamp(1.4rem, 2.2vw, 2rem); font-size: 0.95rem; line-height: 1.55; color: var(--ink-soft); }
+.contact-person-lbl { font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+.contact-person-name { font-family: var(--ff-display); font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); margin-bottom: 0.5rem; }
+.contact-person ul { list-style: none; padding: 0; margin: 1.1rem 0 1.3rem; }
+.contact-person li { padding: 0.55rem 0; border-top: var(--hairline-soft); }
+.contact-head .quick-channels { grid-template-columns: 1fr 1fr; }
+.contact-head .quick-channels li:first-child { grid-column: 1 / -1; }
+.contact-info .contact-review { margin: 0; max-width: none; }
+.field-hint { font-size: 0.9rem; line-height: 1.5; color: var(--graphite); margin: 0; }
+.field input[type="file"] { padding: 0.6rem; font-size: 0.95rem; }
+.field input[type="file"]::file-selector-button { font: inherit; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--navy); border-radius: 2px; padding: 0.45rem 0.9rem; margin-right: 0.9rem; cursor: pointer; }
+@media (max-width: 900px) { .contact-head { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .contact-head .quick-channels { grid-template-columns: 1fr; } }

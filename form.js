@@ -265,6 +265,112 @@
     });
   }
 
+  // What to ask for depends on the job. Shown above the message box and kept
+  // visible while the visitor types.
+  var PROMPTS = [
+    [/crack/i, 'Where is the crack, when did you first notice it and has it changed?'],
+    [/house purchase/i, 'What has your surveyor flagged and when are you hoping to exchange?'],
+    [/report|survey/i, 'What needs checking and who is asking for the report?'],
+    [/chimney/i, 'Which floors is the chimney breast on, how much do you want to remove and is it on a shared wall?'],
+    [/beam|wall/i, 'Which wall are you looking to remove and do you have existing floor plans?'],
+    [/extension|alteration/i, 'What are you planning, do you have drawings and is a builder lined up?'],
+    [/loft|garage/i, 'What will the new space be used for and do you have drawings yet?'],
+    [/planning|architect/i, 'What would you like to change and have you spoken to the council yet?'],
+    [/calculation/i, 'What are the calculations for and do you have drawings?']
+  ];
+
+  function wirePrompts(form) {
+    var select = form.querySelector('select[name="service"]');
+    var area = form.querySelector('textarea[name="message"]');
+    if (!select || !area) return;
+    var hint = form.querySelector('#' + area.id + '-hint');
+    if (!hint) {
+      hint = document.createElement('p');
+      hint.className = 'field-hint';
+      hint.id = area.id + '-hint';
+      hint.hidden = true;
+      area.parentNode.insertBefore(hint, area);
+    }
+    var original = hint.textContent;
+    var placeholder = area.placeholder;
+    function update() {
+      var text = '';
+      PROMPTS.some(function (p) {
+        if (!p[0].test(select.value)) return false;
+        text = p[1];
+        return true;
+      });
+      hint.textContent = text || original;
+      hint.hidden = !hint.textContent;
+      area.placeholder = text ? '' : placeholder;
+      if (hint.hidden) area.removeAttribute('aria-describedby');
+      else area.setAttribute('aria-describedby', hint.id);
+    }
+    select.addEventListener('change', update);
+    update();
+  }
+
+  // Photos and plans. Pictures are made smaller here, which also drops the
+  // location a phone stores in them. The Apps Script attaches them to the
+  // enquiry email; they are not saved in the sheet.
+  var MAX_FILES = 4;
+  var MAX_TOTAL = 10 * 1024 * 1024;
+
+  function fileError(message) {
+    var e = new Error(message);
+    e.userMessage = message;
+    return e;
+  }
+
+  function toBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result).split(',')[1] || ''); };
+      reader.onerror = function () { reject(fileError('We couldn\u2019t read that file. Please try another or send it on WhatsApp.')); };
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function shrink(file) {
+    return createImageBitmap(file).then(function (img) {
+      var scale = Math.min(1, 1800 / Math.max(img.width, img.height));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (b) { b ? resolve(b) : reject(new Error('toBlob')); }, 'image/jpeg', 0.82);
+      });
+    }).catch(function () {
+      throw fileError('We couldn\u2019t open \u201c' + file.name + '\u201d. Please use a JPG, PNG or PDF or send it on WhatsApp.');
+    });
+  }
+
+  function readFiles(form) {
+    var input = form.querySelector('input[type="file"]');
+    var files = input && input.files ? Array.prototype.slice.call(input.files) : [];
+    if (!files.length) return Promise.resolve([]);
+    if (files.length > MAX_FILES) {
+      return Promise.reject(fileError('Please add up to ' + MAX_FILES + ' files. You can send more once we reply.'));
+    }
+    return Promise.all(files.map(function (file) {
+      if (file.type === 'application/pdf') return file;
+      if (/^image\//.test(file.type) || /\.hei[cf]$/i.test(file.name)) return shrink(file);
+      throw fileError('We can only take photos and PDFs here. Please remove \u201c' + file.name + '\u201d.');
+    })).then(function (blobs) {
+      var total = blobs.reduce(function (n, b) { return n + b.size; }, 0);
+      if (total > MAX_TOTAL) {
+        throw fileError('Those files are too big to send together. Please keep them under 10MB or send them by email.');
+      }
+      return Promise.all(blobs.map(function (b) {
+        return toBase64(b).then(function (data) { return { type: b.type, data: data }; });
+      }));
+    });
+  }
+
   function submitForm(form, btn) {
     // Honeypot - if a bot filled it in, pretend success and bail.
     var honey = form.querySelector('input[name="_honey"]');
@@ -289,7 +395,12 @@
     var flagged = window.PANOPTIC_TIMING
       ? window.PANOPTIC_TIMING.flag(payload, readField(form, 'deadline')) : payload;
 
-    postToWebhook(flagged)
+    // A synchronous throw inside readFiles is turned into a rejection here.
+    Promise.resolve().then(function () { return readFiles(form); })
+      .then(function (files) {
+        if (files.length) flagged.attachments = files;
+        return postToWebhook(flagged);
+      })
       .then(function (result) {
         if (result && result.confirmed === true &&
             window.PANOPTIC_ANALYTICS &&
@@ -346,9 +457,13 @@
           });
         }
       })
-      .catch(function () {
+      .catch(function (err) {
         btn.disabled = false;
         btn.innerHTML = originalLabel;
+        if (err && err.userMessage) {
+          setStatus(form, 'error', err.userMessage);
+          return;
+        }
         setStatus(form, 'error',
           'Sorry, we couldn\u2019t send that. Please try again or email ' +
           (CONFIG.publicEmail || 'info@panopticdesign.co.uk') + ' directly.');
@@ -358,6 +473,7 @@
   function enhance(form) {
     form.setAttribute('novalidate', 'novalidate');
     if (window.PANOPTIC_TIMING) window.PANOPTIC_TIMING.attach(form);
+    try { wirePrompts(form); } catch (_) {}
 
     // form_start - first focus into any field, once per form per pageview.
     // For the checker qualifier this fires when the visitor reaches the
