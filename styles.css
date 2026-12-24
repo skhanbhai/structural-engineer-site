@@ -4207,9 +4207,9 @@ body.has-cookie-banner .whatsapp-fab {
 @media (max-width: 860px) { .express-grid { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .express-fees dl > div { font-size: 0.93rem; } }
 
-.hero-side { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
-.hero-side .crack-image-card { margin: 0; }
-@media (max-width: 880px) { .hero-side .speed-choice { order: -1; } }
+.hero-media { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+.hero-media .crack-image-card { margin: 0; }
+@media (max-width: 880px) { .hero-media .speed-choice { order: -1; } }
 .speed-choice { display: grid; grid-template-columns: 1fr 1fr; }
 .speed-choice > div, .speed-choice > a { display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem 1.15rem; border: 1px solid var(--rule); color: var(--ink-soft); font-size: 0.95rem; text-decoration: none; }
 .speed-choice > a { background: var(--navy); border-color: var(--navy); color: rgba(255, 255, 255, 0.82); transition: background 0.2s; }
