@@ -4282,3 +4282,10 @@ body.has-cookie-banner .whatsapp-fab {
   .cp-form { margin-top: 0.9rem; }
   .cp-who { border-top: 0; padding-top: 0; }
 }
+/* The header button only links back to this page, so the form's button stands alone. */
+body:has(.contact-page) .header-cta { visibility: hidden; }
+.cp-review .stars { color: var(--orange); }
+.cp-who--photo { display: grid; grid-template-columns: 84px 1fr; gap: 0 1.1rem; align-items: center; }
+.cp-who--photo img { grid-row: 1 / span 2; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 48% 12%; }
+.cp-who--photo .cp-name { align-self: end; }
+.cp-who--photo p:last-child { align-self: start; }
