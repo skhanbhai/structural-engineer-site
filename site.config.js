@@ -63,7 +63,7 @@
   'use strict';
 
   var EXPRESS_SERVICES = /extension|loft/i;
-  var EXPRESS = 'Express: within 3 working days (50% extra)';
+  var EXPRESS = 'Express service (3 working days)';
   var URGENT  = 'As soon as possible';
   var OPTIONS = ['No fixed deadline', 'Within the next month', URGENT];
   var count = 0;
@@ -77,20 +77,29 @@
     var select = form.elements['deadline'];
     if (!select) return;
     var option = select.querySelector('option[data-express]');
-    var covered = EXPRESS_SERVICES.test(serviceOf(form));
+    var want = form.getAttribute('data-want-express');
+    var service = serviceOf(form);
+    // Someone who clicked "Ask about express" keeps the choice until they pick
+    // a service it does not cover.
+    var covered = EXPRESS_SERVICES.test(service) || (!!want && !service);
     if (covered && !option) {
       option = document.createElement('option');
       option.textContent = EXPRESS;
       option.setAttribute('data-express', '');
       select.appendChild(option);
-      if (form.getAttribute('data-want-express') && !select.value) select.value = EXPRESS;
+      if (want && (!select.value || select.value === URGENT)) select.value = EXPRESS;
     } else if (!covered && option) {
       if (select.value === EXPRESS) select.value = URGENT;
       option.remove();
     }
   }
 
+  // An optional question must never stop a form from working.
   function attach(form) {
+    try { addQuestion(form); } catch (_) {}
+  }
+
+  function addQuestion(form) {
     if (form.elements['deadline']) return;
     var id = 'deadline-' + (++count);
     var row = document.createElement('div');
@@ -111,6 +120,7 @@
   function wantExpress(form) {
     if (!form) return;
     form.setAttribute('data-want-express', '1');
+    refresh(form);
     var select = form.elements['deadline'];
     if (select && select.querySelector('option[data-express]')) select.value = EXPRESS;
   }
