@@ -196,7 +196,8 @@
   var PAGE_PROJECT_TYPES = [
     [/chimney/, 'Chimney breast removal'],
     [/crack|subsidence/, 'Crack inspection / structural concern'],
-    [/survey|house-purchase/, 'Structural report / survey'],
+    [/house-purchase/, 'House purchase report'],
+    [/survey/, 'Structural report / survey'],
     [/rsj|load-bearing/, 'RSJ / steel beam / internal wall removal'],
     [/extension/, 'Rear / side / wrap-around extension']
   ];
@@ -474,6 +475,7 @@
                 '<option>Garage conversion</option>' +
                 '<option>Architectural design</option>' +
                 '<option>Planning support</option>' +
+                '<option>House purchase report</option>' +
                 '<option>Structural report / survey</option>' +
                 '<option>Other / not sure</option>' +
               '</select>' +
