@@ -1943,6 +1943,15 @@ section { padding: var(--section-y) 0; position: relative; }
 }
 .crack-expect-inner h2 { font-size: clamp(1.6rem, 2.8vw, 2rem); letter-spacing: -0.02em; }
 .crack-expect-inner .lead { margin-top: 1rem; }
+.crack-expect .gallery-strip { margin: 2rem 0 0.6rem; }
+.gallery-caption {
+  font-family: var(--ff-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
 .crack-expect-stats {
   margin-top: clamp(1.5rem, 3vw, 2rem);
   display: grid;
