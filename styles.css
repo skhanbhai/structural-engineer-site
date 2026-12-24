@@ -4206,3 +4206,16 @@ body.has-cookie-banner .whatsapp-fab {
 .hero-price-note a[href="#express"], .fees-note a, .common-item .tag a { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
 @media (max-width: 860px) { .express-grid { grid-template-columns: 1fr; } }
 @media (max-width: 420px) { .express-fees dl > div { font-size: 0.93rem; } }
+
+.speed-choice { margin-top: 1.75rem; max-width: 34rem; display: grid; grid-template-columns: 1fr 1fr; }
+.speed-choice > div, .speed-choice > a { display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem 1.15rem; border: 1px solid var(--rule); color: var(--ink-soft); font-size: 0.95rem; text-decoration: none; }
+.speed-choice > a { background: var(--navy); border-color: var(--navy); color: rgba(255, 255, 255, 0.82); transition: background 0.2s; }
+.speed-choice > a:hover, .speed-choice > a:focus-visible { background: #0f1a33; }
+.speed-choice strong { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.015em; color: var(--navy); }
+.speed-choice > a strong { color: #fff; }
+.speed-label { font-size: 0.85rem; }
+.speed-choice > p { grid-column: 1 / -1; margin: 0.7rem 0 0; font-size: 0.86rem; color: var(--ink-soft); }
+.express--light { background: var(--surface-alt); color: var(--ink-soft); border-bottom: var(--hairline); }
+.express--light h2, .express--light .express-fees .express-fees-title, .express--light .express-fees dd { color: var(--navy); }
+.express--light p, .express--light .eyebrow, .express--light .express-fees dt, .express--light .express-fees .express-fees-note { color: var(--ink-soft); }
+.express--light .express-fees, .express--light .express-fees dl > div { border-color: var(--rule); }
