@@ -4150,3 +4150,22 @@ body.has-cookie-banner .whatsapp-fab {
 .form-review blockquote { margin: 0; font-size: 1rem; line-height: 1.5; }
 .form-review figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0.15rem 0.5rem; }
 .review-group h2 { margin-bottom: 1.5rem; }
+
+/* Fees table (services page) */
+.fees-table { width: 100%; border-collapse: collapse; margin-top: -1.5rem; }
+.fees-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fees-table th, .fees-table td { padding: 1.15rem 1.5rem 1.15rem 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--rule); font-size: 0.98rem; line-height: 1.5; }
+.fees-table thead th { font-size: 0.82rem; font-weight: 500; color: var(--ink-soft); padding-block: 0.8rem; }
+.fees-table tbody th { font-weight: 500; color: var(--navy); width: 34%; }
+.fees-table tbody th a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.3em; }
+.fees-table tbody th a:hover, .fees-table tbody th a:focus-visible { text-decoration-color: currentColor; }
+.fees-table td { color: var(--ink-soft); }
+.fees-table .fee, .fees-table thead th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.fees-table .fee { color: var(--navy); font-variant-numeric: tabular-nums; }
+.fees-note { margin-top: 1.5rem; max-width: 68ch; font-size: 0.92rem; line-height: 1.65; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .fees-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fees-table tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+  .fees-table tbody th, .fees-table td { padding: 0; border: 0; width: auto; }
+  .fees-table td:not(.fee) { grid-column: 1 / -1; grid-row: 2; font-size: 0.9rem; }
+}
