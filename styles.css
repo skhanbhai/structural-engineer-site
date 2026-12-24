@@ -4223,20 +4223,62 @@ body.has-cookie-banner .whatsapp-fab {
 .express--light p, .express--light .eyebrow, .express--light .express-fees dt, .express--light .express-fees .express-fees-note { color: var(--ink-soft); }
 .express--light .express-fees, .express--light .express-fees dl > div { border-color: var(--rule); }
 
-/* ============ CONTACT PAGE: who you speak to, prompts and files ============ */
-.contact-head { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-.contact-person { background: var(--surface); border: var(--hairline); }
-.contact-person img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; }
-.contact-person-body { padding: clamp(1.4rem, 2.2vw, 2rem); font-size: 0.95rem; line-height: 1.55; color: var(--ink-soft); }
-.contact-person-lbl { font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
-.contact-person-name { font-family: var(--ff-display); font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); margin-bottom: 0.5rem; }
-.contact-person ul { list-style: none; padding: 0; margin: 1.1rem 0 1.3rem; }
-.contact-person li { padding: 0.55rem 0; border-top: var(--hairline-soft); }
-.contact-head .quick-channels { grid-template-columns: 1fr 1fr; }
-.contact-head .quick-channels li:first-child { grid-column: 1 / -1; }
-.contact-info .contact-review { margin: 0; max-width: none; }
-.field-hint { font-size: 0.9rem; line-height: 1.5; color: var(--graphite); margin: 0; }
-.field input[type="file"] { padding: 0.6rem; font-size: 0.95rem; }
-.field input[type="file"]::file-selector-button { font: inherit; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--navy); border-radius: 2px; padding: 0.45rem 0.9rem; margin-right: 0.9rem; cursor: pointer; }
-@media (max-width: 900px) { .contact-head { grid-template-columns: 1fr; } }
-@media (max-width: 720px) { .contact-head .quick-channels { grid-template-columns: 1fr; } }
+/* ============ CONTACT PAGE ============
+   One screen: who you speak to on the left, the form on the right. The HTML
+   order is the phone order; the desktop columns are set with grid areas. */
+.contact-page { padding: clamp(1.25rem, 2.6vw, 2.25rem) 0 clamp(3rem, 5vw, 4.5rem); }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
+  grid-template-areas: "intro form" "who form" "channels form" "mail form" "review form"; grid-template-rows: auto auto auto auto 1fr; }
+.cp-intro { grid-area: intro; }
+.cp-channels { grid-area: channels; }
+.cp-form { grid-area: form; }
+.cp-who { grid-area: who; }
+.cp-mail { grid-area: mail; }
+.cp-review { grid-area: review; }
+.cp-intro h1 { font-size: clamp(2rem, 3.7vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; }
+.cp-promise { margin-top: 1rem; font-size: 1.1rem; line-height: 1.45; color: var(--ink-soft); }
+.cp-intro .google-rating { margin-top: 0.85rem; }
+.cp-who { margin-top: 1.6rem; padding-top: 1.4rem; border-top: var(--hairline); font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+.cp-name { font-family: var(--ff-display); font-size: 1.3rem; letter-spacing: -0.015em; line-height: 1.25; color: var(--ink); margin-bottom: 0.2rem; }
+.cp-channels { margin-top: 1rem; display: grid; }
+.cp-link { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 0; background: none; border: 0; font: inherit; font-weight: 500; color: var(--ink); text-align: left; cursor: pointer; }
+.cp-link svg { flex: none; color: var(--navy); }
+.cp-link:hover { color: var(--orange); }
+.cp-hours { grid-row: 2; margin: -0.5rem 0 0.35rem calc(20px + 0.75rem); font-size: 0.85rem; color: var(--graphite); }
+.cp-narrow { display: none; }
+.cp-review { margin: 1.3rem 0 0; padding-top: 1.3rem; border-top: var(--hairline); }
+.cp-review blockquote { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+.cp-review figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0.15rem 0.5rem; }
+.cp-form { padding: clamp(1.25rem, 2.2vw, 1.75rem); }
+.cp-form .form-title { font-size: 1.5rem; margin-bottom: 1rem; }
+.cp-form .form-row { gap: 0.9rem 1.1rem; margin-bottom: 0.9rem; }
+.cp-form .field { gap: 0.35rem; }
+.cp-form .field input, .cp-form .field select { padding-top: 0.6rem; padding-bottom: 0.6rem; min-height: 46px; }
+.cp-form .field textarea { min-height: 84px; }
+.cp-form .checkbox-row { margin: 0.9rem 0; }
+.cp-form .form-status:empty { display: none; }
+.cp-form .form-submit { width: 100%; }
+.cp-reply { margin: 0.75rem 0 0; text-align: center; font-size: 0.88rem; color: var(--graphite); }
+.field-hint { font-size: 0.9rem; line-height: 1.45; color: var(--graphite); margin: 0; }
+.form-extras { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.form-extra[open] { flex: 1 0 100%; padding-bottom: 0.6rem; }
+.form-extra summary { display: flex; align-items: center; gap: 0.5rem; min-height: 40px; cursor: pointer; list-style: none; font-size: 0.95rem; font-weight: 500; color: var(--navy); }
+.form-extra summary::-webkit-details-marker { display: none; }
+.form-extra summary::before { content: "+"; font-size: 1.2rem; font-weight: 400; line-height: 1; color: var(--orange); }
+.form-extra[open] summary::before { content: "\2212"; }
+.form-extra .form-row { margin-bottom: 0; }
+.cp-form .field input[type="file"] { padding: 0.5rem; font-size: 0.95rem; }
+.field input[type="file"]::file-selector-button { font: inherit; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--navy); border-radius: 2px; padding: 0.4rem 0.9rem; margin-right: 0.9rem; cursor: pointer; }
+@media (max-width: 900px) {
+  .contact-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "intro" "channels" "form" "who" "mail" "review"; }
+  .cp-intro h1 { font-size: clamp(1.8rem, 7.6vw, 2.6rem); }
+  .cp-promise { margin-top: 0.6rem; font-size: 1rem; }
+  .cp-intro .google-rating { margin-top: 0.45rem; }
+  .cp-channels { grid-template-columns: 1fr 1fr; gap: 0.4rem 0.75rem; }
+  .cp-channels .cp-link { justify-content: center; gap: 0.5rem; min-height: 48px; border: 1px solid var(--navy); border-radius: 2px; background: var(--surface); }
+  .cp-hours { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 0.8rem; }
+  .cp-wide { display: none; }
+  .cp-narrow { display: inline; }
+  .cp-form { margin-top: 0.9rem; }
+  .cp-who { border-top: 0; padding-top: 0; }
+}

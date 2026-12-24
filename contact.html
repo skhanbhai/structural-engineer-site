@@ -88,97 +88,56 @@
 
   <main id="main">
 
-    <section class="page-head">
-      <div class="container-wide">
-        <div class="crumbs">
-          <a href="/">Overview</a> <span>/</span> <span>Contact</span>
-        </div>
-        <div class="contact-head">
-        <div class="contact-head-text">
-        <h1>Speak to a structural engineer.</h1>
-        <p class="lead">Tell us about your property and what you need help with. Vijay will normally get back to you within one working day, with a written quote within 48 hours. If it’s not for you, we won’t chase.</p>
-        <p class="google-rating"><a href="reviews"><span class="stars" aria-hidden="true">★★★★★</span> <strong>Rated 5.0 on Google</strong> <span class="gr-count">60+ reviews</span></a></p>
+    <section class="contact-page" aria-labelledby="contact-h">
+      <div class="container-wide contact-layout">
 
-        <!-- Quick channels - the three ways to reach us, visible on mobile and desktop. -->
-        <ul class="quick-channels" aria-label="Quick contact channels">
-          <li>
-            <a href="mailto:info@panopticdesign.co.uk" class="qc-link">
-              <span class="qc-lbl">Email</span>
-              <span class="qc-val">info@panopticdesign.co.uk</span>
-            </a>
-          </li>
-          <li>
-            <a href="tel:+447940540903" class="qc-link">
-              <span class="qc-lbl">Phone</span>
-              <span class="qc-val">07940 540903</span>
-            </a>
-          </li>
-          <li>
-            <button type="button" class="qc-link" data-whatsapp-modal-trigger aria-haspopup="dialog" aria-controls="waModal" aria-label="Open WhatsApp enquiry form">
-              <span class="qc-lbl">WhatsApp</span>
-              <span class="qc-val">Send details and postcode</span>
-            </button>
-          </li>
-        </ul>
+        <div class="cp-intro">
+          <h1 id="contact-h">Speak to a structural engineer.</h1>
+          <p class="cp-promise">Get a written quote, usually within 48 hours.</p>
+          <p class="google-rating"><a href="reviews"><span class="stars" aria-hidden="true">★★★★★</span> <strong>Rated 5.0 on Google</strong> <span class="gr-count">60+ reviews</span></a></p>
         </div>
-        <aside class="contact-person" aria-label="Who you will speak to">
-          <div class="contact-person-body">
-            <p class="contact-person-lbl">Who you’ll speak to</p>
-            <p class="contact-person-name">Vijay Mehta</p>
-            <p>Chartered structural engineer and member of the Institution of Structural Engineers (IStructE).</p>
-            <ul>
-              <li>Over 12 years in structural engineering</li>
-              <li>Founded Panoptic Design in 2022</li>
-              <li>Prepares or checks every set of calculations</li>
-            </ul>
-            <a href="about" class="link-arrow">More about Vijay <span class="arrow" aria-hidden="true">→</span></a>
+
+        <div class="cp-channels">
+          <a href="tel:+447940540903" class="cp-link cp-call"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span class="cp-wide">07940 540903</span><span class="cp-narrow">Call</span></a>
+          <button type="button" class="cp-link cp-wa" data-whatsapp-modal-trigger aria-haspopup="dialog" aria-controls="waModal"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg><span>WhatsApp<span class="cp-wide"> Vijay</span></span></button>
+          <p class="cp-hours">Monday to Friday, 08:30&ndash;18:00</p>
+        </div>
+
+        <form class="contact-form cp-form js-enquiry-form" id="enquiryForm" aria-labelledby="enquiry-h" novalidate>
+          <h2 class="form-title" id="enquiry-h">Request a quote</h2>
+
+          <!-- Honeypot (hidden from users, visible to bots filling all fields) -->
+          <div class="form-honey" aria-hidden="true">
+            <label for="honey-contact">Leave this field empty</label>
+            <input type="text" id="honey-contact" name="_honey" tabindex="-1" autocomplete="off">
           </div>
-        </aside>
-        </div>
-      </div>
-    </section>
 
-    <section class="contact-section">
-      <div class="container-wide">
-        <div class="contact-grid">
-
-          <!-- FORM - appears first on mobile via CSS order. -->
-          <form class="contact-form js-enquiry-form" id="enquiryForm" aria-label="Project enquiry" novalidate>
-            <h2 class="form-title">Request a quote</h2>
-            <p class="form-sub">Tell us a bit about the project. Fields marked * are required.</p>
-
-            <!-- Honeypot (hidden from users, visible to bots filling all fields) -->
-            <div class="form-honey" aria-hidden="true">
-              <label for="honey-contact">Leave this field empty</label>
-              <input type="text" id="honey-contact" name="_honey" tabindex="-1" autocomplete="off">
+          <div class="form-row two">
+            <div class="field">
+              <label for="name">Name *</label>
+              <input type="text" id="name" name="name" required autocomplete="name" autocapitalize="words">
             </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="name">Your name *</label>
-                <input type="text" id="name" name="name" required autocomplete="name" autocapitalize="words">
-              </div>
+            <div class="field">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
             </div>
+          </div>
 
-            <div class="form-row two">
-              <div class="field">
-                <label for="email">Email *</label>
-                <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
-              </div>
-              <div class="field">
-                <label for="phone">Phone</label>
-                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="07…">
-              </div>
+          <div class="form-row two">
+            <div class="field">
+              <label for="phone">Phone (optional)</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
             </div>
+            <div class="field">
+              <label for="postcode">Property postcode *</label>
+              <input type="text" id="postcode" name="postcode" required autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="e.g. SW6 2AD or SW6">
+            </div>
+          </div>
 
-            <div class="form-row two">
-              <div class="field">
-                <label for="postcode">Property postcode *</label>
-                <input type="text" id="postcode" name="postcode" required autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="e.g. SW6 2AD or SW6">
-              </div>
-              <div class="field">
-                <label for="service">Service required *</label>
-                <select id="service" name="service" required>
+          <div class="form-row">
+            <div class="field">
+              <label for="service">Service required *</label>
+              <select id="service" name="service" required>
                   <option value="">Select one…</option>
                   <option>Crack inspection / structural concern</option>
                   <option>Chimney breast removal</option>
@@ -193,98 +152,63 @@
                   <option>Planning support</option>
                   <option>Other / not sure</option>
                 </select>
-              </div>
             </div>
+          </div>
 
-            <div class="form-row">
-              <div class="field">
-                <label for="message">Tell us about the project *</label>
-                <p class="field-hint" id="message-hint">What you’re planning or worried about and where you’ve got to so far.</p>
-                <textarea id="message" name="message" required aria-describedby="message-hint"></textarea>
-              </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="message">Tell us about your project *</label>
+              <p class="field-hint" id="message-hint">What are you planning or worried about?</p>
+              <textarea id="message" name="message" required aria-describedby="message-hint"></textarea>
             </div>
+          </div>
 
-            <div class="form-row">
+          <!-- Optional extras stay closed until someone wants them. site.config.js
+               puts the "When do you need it?" question in the second one. -->
+          <div class="form-extras">
+            <details class="form-extra" data-files>
+              <summary>Attach photos or plans</summary>
               <div class="field">
                 <label for="files">Photos or plans (optional)</label>
-                <p class="field-hint" id="files-hint">Up to 4 photos or PDFs. On a phone you can take a picture now.</p>
+                <p class="field-hint" id="files-hint">Up to 4 photos or PDFs.</p>
                 <input type="file" id="files" name="files" multiple accept="image/*,application/pdf" aria-describedby="files-hint">
               </div>
-            </div>
+            </details>
+            <details class="form-extra" data-deadline-slot>
+              <summary>Working to a deadline?</summary>
+            </details>
+          </div>
 
-            <div class="checkbox-row">
-              <input type="checkbox" id="consent" name="consent" required>
-              <label for="consent" class="consent-label">
-                I&rsquo;m happy for Panoptic Design Consulting to contact me about this enquiry. See our <a href="privacy">privacy notice</a>. We don&rsquo;t add you to marketing lists.
-              </label>
-            </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent" class="consent-label">
+              I&rsquo;m happy for Panoptic Design Consulting to contact me about this enquiry. See our <a href="privacy">privacy notice</a>.
+            </label>
+          </div>
 
-            <button type="submit" class="btn btn-primary form-submit">
-              Send enquiry <span class="arrow" aria-hidden="true">→</span>
-            </button>
+          <button type="submit" class="btn btn-accent form-submit">
+            Get my quote <span class="arrow" aria-hidden="true">→</span>
+          </button>
 
-            <div class="form-status" role="status" aria-live="polite"></div>
+          <div class="form-status" role="status" aria-live="polite"></div>
 
-            <p class="form-foot">
-              We normally reply within one working day · No marketing follow-ups
-            </p>
-          </form>
+          <p class="cp-reply">We usually reply within one working day.</p>
+        </form>
 
-          <!-- LEFT-RAIL CONTACT INFO - supports the form on desktop, sits below it on mobile. -->
-          <aside class="contact-info" aria-label="Reviews and practical details">
-            <figure class="form-review contact-review">
-              <blockquote>&ldquo;He supported with any questions that arose from us, the builders, and worked well alongside the architect and building control to help secure required approvals for our residential project.&rdquo;</blockquote>
-              <figcaption><span class="stars" aria-hidden="true">★★★★★</span> <strong>Luca Sardo</strong> <span>Residential project · Google review</span></figcaption>
-            </figure>
-
-            <div class="block">
-              <div class="lbl">Studio</div>
-              <div class="val">London &amp; South East</div>
-              <p class="note">We work remotely for most of the design phase and visit sites across Greater London and the South East when needed. Site visits are usually booked within 1&ndash;2 weeks of an enquiry.</p>
-            </div>
-
-            <div class="block">
-              <div class="lbl">What to send us</div>
-              <p class="note">Photos, floor plans, sketches or a survey if you have them. Add them to the form or send them on WhatsApp. If not, just describe the project and we&rsquo;ll take it from there.</p>
-            </div>
-
-            <div class="block">
-              <div class="lbl">Office hours</div>
-              <p class="note">Monday to Friday, 08:30&ndash;18:00. Outside these hours, leave a voicemail and we&rsquo;ll return calls by the next working day.</p>
-            </div>
-          </aside>
-
+        <div class="cp-who">
+          <p class="cp-name">Vijay Mehta</p>
+          <p>Chartered Structural Engineer<br>12+ years&rsquo; experience</p>
         </div>
+
+        <a href="mailto:info@panopticdesign.co.uk" class="cp-link cp-mail"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg><span>info@panopticdesign.co.uk</span></a>
+
+        <figure class="cp-review">
+          <blockquote>&ldquo;He supported with any questions that arose from us, the builders, and worked well alongside the architect and building control to help secure required approvals for our residential project.&rdquo;</blockquote>
+          <figcaption><span class="stars" aria-hidden="true">★★★★★</span> <strong>Luca Sardo</strong> <span>Residential project · Google review</span></figcaption>
+        </figure>
+
       </div>
     </section>
-
-    <!-- INLINE TRUST STRIP -->
-    <section class="trust-section">
-      <div class="container-wide">
-        <div class="stat-strip">
-          <div class="stat">
-            <div class="stat-num">&lt;48h</div>
-            <div class="stat-lbl">Proposal turnaround</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">1–2 wk</div>
-            <div class="stat-lbl">Site visit lead time</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">Fixed fee</div>
-            <div class="stat-lbl">On most jobs</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">IStructE</div>
-            <div class="stat-lbl">Chartered discipline</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WhatsApp enquiry modal is injected by whatsapp-form.js so it's
-         available on every page, including those that have the floating
-         FAB (which now opens this same modal). -->
 
   </main>
 

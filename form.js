@@ -349,6 +349,18 @@
     });
   }
 
+  // Say how many files are ready, so it still shows if the box is closed again.
+  function wireFiles(form) {
+    var input = form.querySelector('[data-files] input[type="file"]');
+    if (!input) return;
+    var label = form.querySelector('[data-files] summary');
+    var original = label.textContent;
+    input.addEventListener('change', function () {
+      var n = input.files.length;
+      label.textContent = n ? n + (n === 1 ? ' file' : ' files') + ' attached' : original;
+    });
+  }
+
   function readFiles(form) {
     var input = form.querySelector('input[type="file"]');
     var files = input && input.files ? Array.prototype.slice.call(input.files) : [];
@@ -473,7 +485,7 @@
   function enhance(form) {
     form.setAttribute('novalidate', 'novalidate');
     if (window.PANOPTIC_TIMING) window.PANOPTIC_TIMING.attach(form);
-    try { wirePrompts(form); } catch (_) {}
+    try { wirePrompts(form); wireFiles(form); } catch (_) {}
 
     // form_start - first focus into any field, once per form per pageview.
     // For the checker qualifier this fires when the visitor reaches the

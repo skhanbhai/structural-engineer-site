@@ -109,9 +109,12 @@
       '<select id="' + id + '" name="deadline"><option value="">Select one (optional)</option>' +
       OPTIONS.map(function (o) { return '<option>' + o + '</option>'; }).join('') +
       '</select></div>';
+    // The contact page keeps the question closed until it is wanted.
+    var slot = form.querySelector('[data-deadline-slot]');
     var area = form.querySelector('textarea[name="message"]');
     var before = (area && area.closest('.form-row')) || form.querySelector('button[type="submit"]');
-    before.parentNode.insertBefore(row, before);
+    if (slot) slot.appendChild(row);
+    else before.parentNode.insertBefore(row, before);
     refresh(form);
     form.addEventListener('change', function () { refresh(form); });
     form.addEventListener('focusin', function () { refresh(form); });
@@ -120,6 +123,8 @@
   function wantExpress(form) {
     if (!form) return;
     form.setAttribute('data-want-express', '1');
+    var slot = form.querySelector('[data-deadline-slot]');
+    if (slot) slot.open = true;
     refresh(form);
     var select = form.elements['deadline'];
     if (select && select.querySelector('option[data-express]')) select.value = EXPRESS;
