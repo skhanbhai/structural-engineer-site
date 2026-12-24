@@ -213,11 +213,12 @@ section { padding: var(--section-y) 0; position: relative; }
 }
 .btn-primary:hover { background: var(--navy-deep); }
 
+/* A shade darker than --orange so white text passes the 4.5:1 contrast rule. */
 .btn-accent {
-  background: var(--orange);
+  background: #C24F11;
   color: #fff;
 }
-.btn-accent:hover { background: #CC5516; }
+.btn-accent:hover { background: #A8440D; }
 
 .btn-outline {
   background: transparent;
@@ -4247,12 +4248,13 @@ body.has-cookie-banner .whatsapp-fab {
 .cp-hours { grid-row: 2; margin: -0.5rem 0 0.35rem calc(20px + 0.75rem); font-size: 0.85rem; color: var(--graphite); }
 .cp-narrow { display: none; }
 .cp-review { margin: 1.3rem 0 0; padding-top: 1.3rem; border-top: var(--hairline); }
-.cp-review blockquote { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+.cp-review blockquote { margin: 0; font-size: 1.05rem; line-height: 1.5; color: var(--ink-soft); }
 .cp-review figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0.15rem 0.5rem; }
 .cp-form { padding: clamp(1.25rem, 2.2vw, 1.75rem); }
 .cp-form .form-title { font-size: 1.5rem; margin-bottom: 1rem; }
 .cp-form .form-row { gap: 0.9rem 1.1rem; margin-bottom: 0.9rem; }
 .cp-form .field { gap: 0.35rem; }
+.cp-form .field label { font-size: 0.8125rem; letter-spacing: 0.05em; color: var(--graphite); }
 .cp-form .field input, .cp-form .field select { padding-top: 0.6rem; padding-bottom: 0.6rem; min-height: 46px; }
 .cp-form .field textarea { min-height: 84px; }
 .cp-form .checkbox-row { margin: 0.9rem 0; }
