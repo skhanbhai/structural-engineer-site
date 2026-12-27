@@ -211,6 +211,57 @@
       }
     },
 
+    // Stepped cracks guide. Same questions as "crack" but the where and the
+    // verdicts are about outside brickwork, never plaster. Every statement
+    // here is already made in the body of /stepped-cracks-in-brickwork.
+    brick: {
+      service: 'Crack inspection / suspected movement',
+      secondary: { href: 'crack-inspection-london', label: 'How a crack inspection works' },
+      questions: [
+        WIDTH,
+        {
+          key: 'place',
+          label: 'Where on the brickwork is it?',
+          summary: 'Where',
+          options: [
+            { value: 'corner',    label: 'At a corner of the house' },
+            { value: 'opening',   label: 'Above or below a window or door' },
+            { value: 'extension', label: 'Where the house meets an extension' },
+            { value: 'removed',   label: 'Above a wall or chimney that was taken out' },
+            { value: 'unsure',    label: 'Somewhere else or not sure' }
+          ]
+        },
+        REASON
+      ],
+      result: function (a) {
+        var r = { body: [], honest: false };
+        r.type = a.width === 'growing' ? 'brick_active' : 'brick_look';
+        r.verdict = 'Worth a photo';
+        if (a.width === 'growing') {
+          r.title = 'A crack that is growing is the one to look at.';
+          r.body.push('Cracks that are getting bigger or doors and windows starting to stick mean something is still moving. That does not automatically mean subsidence.');
+        } else if (a.width === 'hairline') {
+          r.title = 'Many narrow stepped cracks are old and finished.';
+          r.body.push('Look inside it. Paint, old pointing or dirt in the crack says it has been there for years. Clean, pale edges say it is recent.');
+        } else {
+          r.title = 'Check whether it is wider at one end.';
+          r.body.push('Wider at the top than the bottom suggests one side of the wall has dropped. The same width all the way along usually points to shrinkage or heat.');
+        }
+        if (a.place === 'corner') {
+          r.body.push('A corner is the place to take seriously. Look for a large tree, a drain or a downpipe close by and include it in the photos.');
+        } else if (a.place === 'opening') {
+          r.body.push('Above an opening it is often the lintel, which is a local repair. Below a sill, whether the crack tapers matters most.');
+        } else if (a.place === 'extension') {
+          r.body.push('The house and the extension sit on different foundations, so a crack where they meet is usually expected. It is worth a look if it tapers or keeps reopening.');
+        } else if (a.place === 'removed') {
+          r.body.push('Cracks here can mean the beam or bracket holding up the brickwork has moved. Find the calculations if there are any.');
+        }
+        r.body.push('Send photos and a chartered engineer will give you a free first view.');
+        reasonParagraphs(a, r);
+        return r;
+      }
+    },
+
     crack: {
       service: 'Crack inspection / suspected movement',
       secondary: { href: 'crack-inspection-london', label: 'How a crack inspection works' },
@@ -416,7 +467,7 @@
         }
         r.body.push(a.wall === 'own'
           ? 'Allow about 3–4 weeks for the design on a straightforward job. For building work in spring it is worth starting in December or January.'
-          : 'Allow about 3–4 weeks for the design on a straightforward job, plus two months for notice on a party wall. For building work in spring that means starting before Christmas.');
+          : 'Allow about 3–4 weeks for the design on a straightforward job, plus two months for notice on a party wall. That is about three months in all, so work planned for spring needs its design started now.');
         r.cta = 'Send photos for a quote ';
         return r;
       }

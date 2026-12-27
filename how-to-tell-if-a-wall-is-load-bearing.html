@@ -134,24 +134,24 @@
               floor.
             </p>
 
-            <p>
-              That gap between a suspicion and a certainty is the reason this
-              question matters. Below are the clues an engineer checks first,
-              the drawing that explains most of them, the things nobody can see
-              from the room and what happens next in either case. If you have
-              just bought a house and want to open up the ground floor in the
-              new year, now is the right time to find out.
-            </p>
-
             <div class="hero-actions">
               <a class="btn btn-accent" data-whatsapp="lbw-hero-primary" target="_blank" rel="noopener" aria-label="Send wall photos to Panoptic Design on WhatsApp">Send wall photos on WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
-              <a href="rsj-steel-beam-calculations-london" class="btn btn-outline">Beam calculations service</a>
+              <a href="#enquiry" class="btn btn-outline">Send details by email</a>
             </div>
 
             <p class="hero-price-note">
               Initial photo review free. Plenty of the walls we are sent are
               not load-bearing. When that is the case we say so and you do not
-              need us.
+              need us. If yours is, <a href="rsj-steel-beam-calculations-london">beam calculations</a> start from £300 + VAT.
+            </p>
+
+            <p style="margin-top: 1.5rem;">
+              The gap between a suspicion and a certainty is the reason this
+              question matters. Below are the clues an engineer checks first,
+              the drawing that explains most of them, the things nobody can see
+              from the room and what happens next in either case. If you
+              want to open up the ground floor this spring, now is the right
+              time to find out.
             </p>
           </div>
 
@@ -544,6 +544,66 @@
       </div>
     </section>
 
+    <!-- EMAIL FORM - for readers who do not use WhatsApp -->
+    <section id="enquiry">
+      <div class="container-wide">
+        <figure class="form-review">
+          <blockquote>&ldquo;The steel guys were also impressed with what he had drawn up!&rdquo;</blockquote>
+          <figcaption><strong>Kierz ber</strong> <span>Load-bearing wall removal · Google review</span></figcaption>
+        </figure>
+        <form class="enquiry-inline js-enquiry-form" id="lbwEnquiryForm" data-form-route="quick_form" aria-label="Prefer email? Send the details here" novalidate>
+          <p class="form-heading">Prefer email? Send the details here</p>
+          <p class="form-sub">Fields marked * are required. You can send photos when we reply.</p>
+
+          <div class="form-honey" aria-hidden="true">
+            <label for="honey-lbw">Leave this field empty</label>
+            <input type="text" id="honey-lbw" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-row two">
+            <div class="field">
+              <label for="lbw-name">Your name *</label>
+              <input type="text" id="lbw-name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="lbw-email">Email *</label>
+              <input type="email" id="lbw-email" name="email" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-row two">
+            <div class="field">
+              <label for="lbw-phone">Phone</label>
+              <input type="tel" id="lbw-phone" name="phone" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="lbw-postcode">Property postcode *</label>
+              <input type="text" id="lbw-postcode" name="postcode" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. SW6 2AD or SW6">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="lbw-message">Which wall is it and what is above it? *</label>
+              <textarea id="lbw-message" name="message" required placeholder="e.g. kitchen to dining room, bedroom above. Tell us when you hope to start."></textarea>
+            </div>
+          </div>
+
+          <input type="hidden" name="service" value="RSJ / steel beam / load-bearing wall calculations">
+
+          <button type="submit" class="btn btn-accent" style="width: 100%; padding: 1.1rem;">
+            Send enquiry <span class="arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="form-status" role="status" aria-live="polite"></div>
+
+          <p style="margin-top: 1rem; font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: center;">
+            We normally reply within one working day · No marketing follow-ups
+          </p>
+        </form>
+      </div>
+    </section>
+
     <!-- FINAL CTA -->
     <section class="cta-band">
       <div class="container-wide inner">
@@ -658,7 +718,7 @@
         "author": { "@id": "https://www.panopticdesign.co.uk/#business" },
         "publisher": { "@id": "https://www.panopticdesign.co.uk/#business" },
         "datePublished": "2026-11-13",
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-27",
         "image": [
           "https://www.panopticdesign.co.uk/assets/services/acrow-props-load-bearing-wall-removal.webp",
           "https://www.panopticdesign.co.uk/assets/diagrams/how-to-tell-if-a-wall-is-load-bearing.svg"
