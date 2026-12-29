@@ -126,6 +126,9 @@
     }
     return r;
   }
+  // Vijay has only agreed a free first look for cracks. Other topics must not promise one.
+  var FREE_LOOK = /^(plaster|brick|crack)$/;
+
 
   var TOPICS = {
     // New plaster guide. Asks why the room was plastered, because the work
@@ -193,7 +196,7 @@
                 r.read = page;
               }
             }
-            r.cta = cosmetic ? 'Ask about the paperwork ' : 'Send photos for a free first view ';
+            r.cta = cosmetic ? 'Ask about the paperwork ' : 'Send photos for a first view ';
           }
         } else if (a.why === 'extension') {
           r.read = { href: 'extension-structural-engineer-london', label: 'What an extension needs from an engineer' };
@@ -697,7 +700,8 @@
 
     var actions = el('div', 'sec-checker-actions');
     var send = el('a', r.honest ? 'btn btn-outline' : 'btn btn-accent',
-      r.cta || (r.honest ? 'Send a photo anyway ' : 'Send photos for a free first view '));
+      r.cta || (r.honest ? 'Send a photo anyway ' : FREE_LOOK.test(this.root.getAttribute('data-guide-check'))
+        ? 'Send photos for a free first view ' : 'Send photos for a first view '));
     send.appendChild(arrowSpan());
     var form = document.querySelector(this.formSelector);
     send.href = form && form.closest('section[id]') ? '#' + form.closest('section[id]').id : '#send-photos';
