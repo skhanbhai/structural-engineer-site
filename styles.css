@@ -4291,3 +4291,14 @@ body:has(.contact-page) .header-cta { visibility: hidden; }
 .cp-who--photo img { grid-row: 1 / span 2; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 48% 12%; }
 .cp-who--photo .cp-name { align-self: end; }
 .cp-who--photo p:last-child { align-self: start; }
+
+/* Three text columns (ceiling guide). The fees table keeps its last column for prices. */
+.fees-table--guide thead th:last-child, .fees-table--guide td:last-child { text-align: left; }
+@media (max-width: 640px) {
+  .fees-table--guide, .fees-table--guide tbody { display: block; width: 100%; }
+  .fees-table--guide thead { display: none; }
+  .fees-table--guide tbody tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+  .fees-table--guide tbody th, .fees-table--guide tbody td { display: block; position: static; grid-area: auto; width: auto; padding: 0; border: 0; white-space: normal; }
+  .fees-table--guide tbody td { margin-top: 0.3rem; }
+  .fees-table--guide tbody td:last-child { font-weight: 500; }
+}
