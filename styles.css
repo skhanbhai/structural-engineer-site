@@ -4301,3 +4301,14 @@ body:has(.contact-page) .header-cta { visibility: hidden; }
 
 /* Split headings and intros evenly so no word is left alone on a line */
 .even-lines :is(h1, h2, h3, .lead) { text-wrap: balance; }
+
+/* Four boxes sit two by two, so the last one is never left alone on a row */
+@media (min-width: 961px) {
+  .services-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+  .services-grid:has(> :nth-child(4):last-child) > :nth-child(3) { border-right: var(--hairline); }
+  .services-grid:has(> :nth-child(4):last-child) > :nth-child(2n) { border-right: 0; }
+}
+@media (min-width: 861px) {
+  .principles-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+  .steps-list:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
