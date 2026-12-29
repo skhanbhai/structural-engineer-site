@@ -127,7 +127,7 @@
     return r;
   }
   // Vijay has only agreed a free first look for cracks. Other topics must not promise one.
-  var FREE_LOOK = /^(plaster|brick|crack)$/;
+  var FREE_LOOK = /^(plaster|brick|crack|ceiling)$/;
 
 
   var TOPICS = {
@@ -260,6 +260,97 @@
           r.body.push('Cracks here can mean the beam or bracket holding up the brickwork has moved. Find the calculations if there are any.');
         }
         r.body.push('Send photos and a chartered engineer will give you a free first view.');
+        reasonParagraphs(a, r);
+        return r;
+      }
+    },
+
+    // Ceiling guide. A dip outranks everything else, so it is asked first.
+    ceiling: {
+      service: 'Crack inspection / suspected movement',
+      secondary: { href: 'crack-inspection-london', label: 'How a crack inspection works' },
+      questions: [
+        {
+          key: 'level',
+          label: 'Is the ceiling flat either side of the crack?',
+          summary: 'Level',
+          options: [
+            { value: 'flat',   label: 'Yes, it is flat' },
+            { value: 'dip',    label: 'No, it dips, bulges or one side is lower' },
+            { value: 'stain',  label: 'It is flat but there is staining or damp' },
+            { value: 'unsure', label: 'Not sure' }
+          ]
+        },
+        {
+          key: 'path',
+          label: 'Where does the crack go?',
+          summary: 'Pattern',
+          when: function (a) { return a.level !== 'dip'; },
+          options: [
+            { value: 'straight', label: 'Straight across the ceiling' },
+            { value: 'edge',     label: 'Along the line where ceiling meets wall' },
+            { value: 'wall',     label: 'Across the ceiling and on down the wall' },
+            { value: 'unsure',   label: 'Somewhere else or not sure' }
+          ]
+        },
+        {
+          key: 'history',
+          label: 'What has happened to it so far?',
+          summary: 'History',
+          when: function (a) { return a.level !== 'dip'; },
+          options: [
+            { value: 'same',    label: 'It has stayed about the same' },
+            { value: 'back',    label: 'It came back after being taped and filled' },
+            { value: 'growing', label: 'It is getting bigger' },
+            { value: 'works',   label: 'It appeared after building or loft work' }
+          ]
+        },
+        REASON
+      ],
+      result: function (a) {
+        var r = { body: [], honest: false };
+        if (a.level === 'dip') {
+          r.type = 'ceiling_sag';
+          r.verdict = 'Get this seen promptly';
+          r.title = 'Keep out from under it for now.';
+          r.body.push('A dip or a step can mean the ceiling is coming away or holding water. Do not push it to test it. Turn off the water if there is a leak above.');
+          r.body.push('Take photos from the doorway. If it is dripping, bulging or getting worse, call a local builder or your insurer’s emergency line today.');
+        } else if (a.level === 'stain') {
+          r.type = 'ceiling_damp';
+          r.verdict = 'Find the water first';
+          r.title = 'Staining usually means a leak above.';
+          r.body.push('Check the roof, pipes and any bathroom above it. The crack can wait until the leak is fixed and the ceiling is dry. If it starts to dip, keep out from under it.');
+        } else if (a.history === 'same' && (a.path === 'straight' || a.path === 'edge')) {
+          r.type = 'ceiling_cosmetic';
+          r.honest = true;
+          r.remind = true;
+          r.verdict = 'Very likely cosmetic';
+          r.title = a.path === 'edge' ? 'That line often opens in winter and closes by summer.' : 'That is what a plasterboard joint looks like.';
+          r.body.push(a.path === 'edge'
+            ? 'The ceiling and the wall move a little differently as the house dries out. Flexible filler or coving usually deals with it.'
+            : 'Have it taped as well as filled or it will probably come back.');
+          r.body.push('Mark each end in pencil, date it and look again in three months.');
+        } else {
+          r.type = a.history === 'growing' ? 'ceiling_active' : 'ceiling_look';
+          r.verdict = 'Worth a photo';
+          if (a.path === 'wall') {
+            r.title = 'A crack through the ceiling and the wall is one to check.';
+            r.body.push('When both crack in one line, something behind the plaster may have moved.');
+          } else if (a.history === 'back') {
+            r.title = 'A proper repair should have held.';
+            r.body.push('If it was taped and filled and still came back, the joists above may be moving. Have a look at what is stored or fitted above it.');
+          } else if (a.history === 'works') {
+            r.title = 'Check the work, then the plaster.';
+            r.body.push('Fine cracks soon after building work can be normal. If a wall, chimney breast or roof timber was altered, find the calculations and the completion certificate.');
+          } else if (a.history === 'growing') {
+            r.title = 'A crack that is growing is the one to look at.';
+            r.body.push('It means something is still moving. That does not make it serious but it is worth finding out why.');
+          } else {
+            r.title = 'Hard to call without seeing it.';
+            r.body.push('A wide shot of the ceiling, a close-up and a photo of where it meets the wall usually settle it.');
+          }
+          r.body.push('Send photos and a chartered engineer will give you a free first view.');
+        }
         reasonParagraphs(a, r);
         return r;
       }

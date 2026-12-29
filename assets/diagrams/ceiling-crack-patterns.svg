@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736 284" role="img" aria-labelledby="cc-t cc-d">
+  <title id="cc-t">Three ceiling cracks and what each one usually means</title>
+  <desc id="cc-d">Three rooms seen from the doorway. First, a straight crack across the ceiling along a plasterboard joint, usually cosmetic. Second, a crack along the line where the ceiling meets the wall, usually seasonal. Third, a crack that crosses the ceiling and carries on down the wall, worth having checked.</desc>
+  <rect width="736" height="284" fill="#FBFAF7"/>
+  <text x="22" y="24" font-family="'Inter Tight','Inter',-apple-system,sans-serif" font-size="16" font-weight="500" fill="#17243F">Straight across</text>
+  <rect x="22" y="42" width="196" height="196" fill="#F2F0EA" stroke="#D9DEE5"/>
+  <path d="M22,42 L66,122 H174 L218,42 Z" fill="#FFFFFF" stroke="#D9DEE5"/>
+  <path d="M66,122 V238 M174,122 V238" stroke="#D9DEE5" fill="none"/>
+  <path d="M43,80 H197" stroke="#17243F" stroke-width="1.6"/>
+  <text x="22" y="262" font-family="'JetBrains Mono',monospace" font-size="11" fill="#17243F">A board joint. Tape and fill</text>
+  <text x="270" y="24" font-family="'Inter Tight','Inter',-apple-system,sans-serif" font-size="16" font-weight="500" fill="#17243F">Where ceiling meets wall</text>
+  <rect x="270" y="42" width="196" height="196" fill="#F2F0EA" stroke="#D9DEE5"/>
+  <path d="M270,42 L314,122 H422 L466,42 Z" fill="#FFFFFF" stroke="#D9DEE5"/>
+  <path d="M314,122 V238 M422,122 V238" stroke="#D9DEE5" fill="none"/>
+  <path d="M314,122 L330,121.4 L352,122.8 L376,121.5 L398,122.6 L422,122" stroke="#17243F" stroke-width="2" fill="none"/>
+  <text x="270" y="262" font-family="'JetBrains Mono',monospace" font-size="11" fill="#17243F">Usually seasonal</text>
+  <text x="518" y="24" font-family="'Inter Tight','Inter',-apple-system,sans-serif" font-size="16" font-weight="500" fill="#17243F">Across and down the wall</text>
+  <rect x="518" y="42" width="196" height="196" fill="#F2F0EA" stroke="#D9DEE5"/>
+  <path d="M518,42 L562,122 H670 L714,42 Z" fill="#FFFFFF" stroke="#D9DEE5"/>
+  <path d="M562,122 V238 M670,122 V238" stroke="#D9DEE5" fill="none"/>
+  <path d="M596,43 L602,60 L597,78 L607,98 L604,122 L613,142 L608,160 L619,180 L615,200" stroke="#C2500F" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  <text x="518" y="262" font-family="'JetBrains Mono',monospace" font-size="11" fill="#C2500F">Have this one checked</text>
+</svg>
