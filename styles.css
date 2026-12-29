@@ -4304,11 +4304,11 @@ body:has(.contact-page) .header-cta { visibility: hidden; }
 
 /* Four boxes sit two by two, so the last one is never left alone on a row */
 @media (min-width: 961px) {
-  .services-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+  .services-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; max-width: 60rem; margin-inline: auto; }
   .services-grid:has(> :nth-child(4):last-child) > :nth-child(3) { border-right: var(--hairline); }
   .services-grid:has(> :nth-child(4):last-child) > :nth-child(2n) { border-right: 0; }
 }
 @media (min-width: 861px) {
-  .principles-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+  .principles-grid:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; max-width: 60rem; margin-inline: auto; }
   .steps-list:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
